@@ -1,0 +1,87 @@
+/* SAMANVAY design tokens (T-49). The only file with colour literals; every other stylesheet uses var(--...).
+   Contrast (WCAG 2.1): every text pair below is >= 4.5:1, input borders and the focus ring >= 3:1.
+   No web fonts, no CDN. */
+:root {
+  /* Type: system fonts only */
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-mono: Consolas, "DejaVu Sans Mono", ui-monospace, monospace;
+  --fs-xs: 12px;   /* meta, badges */
+  --fs-sm: 13px;   /* tables, lists */
+  --fs-md: 14px;   /* body */
+  --fs-lg: 16px;   /* card titles */
+  --fs-xl: 20px;   /* page titles */
+  --fs-2xl: 26px;  /* landing headline */
+  --fw-normal: 400;
+  --fw-semi: 600;
+  --lh-tight: 1.25;
+  --lh: 1.5;
+
+  /* Spacing: 4/8 px grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* Shape and depth */
+  --radius-sm: 3px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.08);
+  --shadow-2: 0 6px 16px rgba(16, 24, 40, 0.16);
+
+  /* Neutrals */
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-alt: #eef0f3;
+  --border: #c9ced6;          /* dividers (decorative) */
+  --border-strong: #7b8494;   /* inputs, controls: 3.77:1 on white */
+  --text: #1b1f27;
+  --text-muted: #565e6b;      /* 6.54:1 on white */
+  --text-inverse: #ffffff;
+
+  /* One accent: NHAI-style deep blue */
+  --accent: #1f4e79;          /* 8.66:1 with white */
+  --accent-hover: #173d5f;
+  --accent-weak: #e6edf5;
+  --focus: #1a5fb4;           /* focus ring, 6.29:1 on white */
+
+  /* Severity: solid (badge fill, white text >= 5.2:1) + bg/text pair (tinted rows, >= 7:1) */
+  --sev-critical: #b42318;
+  --sev-critical-bg: #fdecea;
+  --sev-critical-text: #9b1c1c;
+  --sev-major: #b54a00;
+  --sev-major-bg: #fff1e6;
+  --sev-major-text: #8a3a00;
+  --sev-minor: #8a6400;
+  --sev-minor-bg: #fff8db;
+  --sev-minor-text: #6b4e00;
+  --sev-advisory: #2f6db5;
+  --sev-advisory-bg: #eaf2fc;
+  --sev-advisory-text: #1d4f91;
+  --sev-nv: #5b6472;          /* NOT VERIFIABLE */
+  --sev-nv-bg: #eef0f3;
+  --sev-nv-text: #3f4652;
+
+  /* Status */
+  --ok: #155c33;              /* VERIFIED clause, accepted */
+  --ok-bg: #e7f5ec;
+  --warn: var(--sev-minor-text); /* UNVERIFIED clause */
+  --warn-bg: var(--sev-minor-bg);
+  --error: var(--sev-critical-text);
+  --error-bg: var(--sev-critical-bg);
+
+  /* Evidence highlight on rendered pages */
+  --hl-fill: rgba(255, 196, 0, 0.32);
+  --hl-stroke: #b54a00;
+
+  /* Layout */
+  --header-h: 48px;
+  --tabs-h: 40px;
+  --pane-list: 30%;
+  --pane-viewer: 45%;
+  --pane-card: 25%;
+  --pane-list-2col: 360px;
+}
