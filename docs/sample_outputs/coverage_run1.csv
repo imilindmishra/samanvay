@@ -1,0 +1,55 @@
+kind,id,name,role_or_family,pages,pages_read,text_pages,raster_pages,extracts,examined,findings,passes,not_verifiable,label
+document,1,12_curve_report.xlsx,CURVE_REPORT,4,0,0,0,267,,,,,Machine-generated: pending officer review
+document,2,planted.json,UNKNOWN,0,0,0,0,0,,,,,Machine-generated: pending officer review
+document,3,10_pavement_report.pdf,PAVEMENT_REPORT,1,1,1,0,15,,,,,Machine-generated: pending officer review
+document,4,11_cost_estimate.xlsx,COST_ESTIMATE,10,0,0,0,489,,,,,Machine-generated: pending officer review
+document,5,03_schedule_C.pdf,SCHEDULE_C,1,1,1,0,13,,,,,Machine-generated: pending officer review
+document,6,06_tcs_drawings.pdf,TCS_DRAWINGS,5,5,5,0,103,,,,,Machine-generated: pending officer review
+document,7,08_gad_structures.pdf,GAD,10,10,10,0,145,,,,,Machine-generated: pending officer review
+document,8,04_schedule_D.pdf,SCHEDULE_D,2,2,2,0,35,,,,,Machine-generated: pending officer review
+document,9,13_alignment.kmz,ALIGNMENT_KMZ,1,0,0,0,59,,,,,Machine-generated: pending officer review
+document,10,09_main_report.pdf,MAIN_REPORT,4,4,3,1,43,,,,,Machine-generated: pending officer review
+document,11,05_tcs_schedule.pdf,TCS_SCHEDULE,2,2,2,0,38,,,,,Machine-generated: pending officer review
+document,12,truth.json,UNKNOWN,0,0,0,0,0,,,,,Machine-generated: pending officer review
+document,13,01_schedule_A.pdf,SCHEDULE_A,4,4,4,0,42,,,,,Machine-generated: pending officer review
+document,14,07_plan_profile.pdf,PLAN_PROFILE,6,6,6,0,432,,,,,Machine-generated: pending officer review
+document,15,02_schedule_B.pdf,SCHEDULE_B,6,6,6,0,82,,,,,Machine-generated: pending officer review
+rule,C01,Project limits and length agree across documents,CHAINAGE,,,,,,5,1,4,0,Machine-generated: pending officer review
+rule,C02,"TCS schedule coverage: no gaps/overlaps, To-From = Length, sum = project length",CHAINAGE,,,,,,60,4,56,0,Machine-generated: pending officer review
+rule,C03,Structure list reconciliation: Sch B vs cost estimate vs P&P,STRUCTURE,,,,,,55,5,50,0,Machine-generated: pending officer review
+rule,C03-GAD,"Schedule B structures without a GAD, and GADs without a Schedule B structure",STRUCTURE,,,,,,11,2,9,1,Machine-generated: pending officer review
+rule,C03-RPT,Structure counts in the main report vs Schedule B,STRUCTURE,,,,,,4,2,2,0,Machine-generated: pending officer review
+rule,C04,"Structure attributes agree: span arrangement, length, width",STRUCTURE,,,,,,125,3,122,0,Machine-generated: pending officer review
+rule,C04-GAD,"Schedule B vs GAD: span arrangement, length, width, clearance, skew",STRUCTURE,,,,,,26,3,23,9,Machine-generated: pending officer review
+rule,C05,Schedule-internal sums equal stated totals,CHAINAGE,,,,,,6,1,5,0,Machine-generated: pending officer review
+rule,C06,"Estimate arithmetic: qty x rate = amount, roll-ups, hard-coded overrides",BOQ,,,,,,32,3,1,0,Machine-generated: pending officer review
+rule,C07,"Cost figures agree: estimate, main report, PATSC PPT",CROSS-PARAM,,,,,,3,1,2,0,Machine-generated: pending officer review
+rule,C08,Package-level parameters agree across documents,CROSS-PARAM,,,,,,9,1,8,0,Machine-generated: pending officer review
+rule,C09,Horizontal curve radius vs IRC:SP:84 minimum,GEOMETRY,,,,,,13,1,12,0,Machine-generated: pending officer review
+rule,C10,Sch D Table D1 speed-restricted curves agree with curve report and P&P,GEOMETRY,,,,,,14,1,13,0,Machine-generated: pending officer review
+rule,C11,Superelevation within the IRC:SP:84 cap and consistent with radius/speed,GEOMETRY,,,,,,13,1,12,0,Machine-generated: pending officer review
+rule,C12,Vertical gradient within ruling / limiting gradient,GEOMETRY,,,,,,15,1,14,0,Machine-generated: pending officer review
+rule,C13,Vertical curve length vs IRC:SP:23 minimum,GEOMETRY,,,,,,14,0,14,0,Machine-generated: pending officer review
+rule,C14,Clearances at VUP/LVUP/SVUP and overpasses vs IRC:SP:84,DIMENSION,,,,,,10,2,8,0,Machine-generated: pending officer review
+rule,C15,"Cross-section widths vs IRC:SP:84 (lane, shoulders, median, service road)",DIMENSION,,,,,,16,1,15,4,Machine-generated: pending officer review
+rule,C17,Right of way at least the IRC:SP:84 minimum or extra land listed,DIMENSION,,,,,,7,1,6,0,Machine-generated: pending officer review
+rule,C18,Cited code editions vs register (superseded or mis-applied),EDITION,,,,,,8,2,6,1,Machine-generated: pending officer review
+rule,C19,Facilities agree: Sch B vs Sch C vs estimate,CROSS-PARAM,,,,,,3,1,2,1,Machine-generated: pending officer review
+rule,C20,Junction list agrees: Sch B vs P&P vs estimate,CROSS-PARAM,,,,,,10,1,0,0,Machine-generated: pending officer review
+rule,C21,Schedule completeness vs IRC:SP:84 Appendix 2,COMPLETENESS,,,,,,13,0,13,1,Machine-generated: pending officer review
+rule,C22,DPR volume completeness vs NHAI RFP volume list,COMPLETENESS,,,,,,6,0,6,1,Machine-generated: pending officer review
+rule,C23,"Chainage hygiene: format, from < to, ascending, within limits",CHAINAGE,,,,,,108,1,107,0,Machine-generated: pending officer review
+rule,C24,Duplicate structures / facilities (same item twice or within match tolerance),STRUCTURE,,,,,,27,1,26,0,Machine-generated: pending officer review
+rule,C24-BOQ,Duplicate BOQ items and unit consistency,BOQ,,,,,,42,1,1,0,Machine-generated: pending officer review
+rule,C25,Pavement chain: traffic -> msa -> pavement report -> Sch B/D -> TCS crust -> estimate,CROSS-PARAM,,,,,,8,1,7,5,Machine-generated: pending officer review
+rule,C26,Pavement design inputs within IRC:37 / MoRTH limits,DIMENSION,,,,,,5,1,4,1,Machine-generated: pending officer review
+rule,C27,Quantity re-derivation from TCS widths x lengths vs estimate (Rs impact),BOQ,,,,,,2,0,2,0,Machine-generated: pending officer review
+rule,C29,Copy-paste from other projects: foreign NH numbers / names / dates,COMPLETENESS,,,,,,43,1,1,0,Machine-generated: pending officer review
+rule,C30-GAD,GAD vertical clearance vs IRC:SP:84 minimum (where Schedule B does not state the same value),DIMENSION,,,,,,3,0,1,0,Machine-generated: pending officer review
+rule,C33,KMZ centreline length vs project limits,CHAINAGE,,,,,,1,1,0,0,Machine-generated: pending officer review
+rule,C35,Transition length vs formula (edition conflict shown),GEOMETRY,,,,,,13,2,11,0,Machine-generated: pending officer review
+rule,C36,"Traffic figures agree: traffic report, main report, PPT",CROSS-PARAM,,,,,,1,0,1,0,Machine-generated: pending officer review
+rule,C38,Culvert definition: structures longer than the culvert limit classed as bridges,STRUCTURE,,,,,,11,1,10,0,Machine-generated: pending officer review
+rule,C40,Revision tags: documents of different revisions/dates in one package,COMPLETENESS,,,,,,8,1,7,0,Machine-generated: pending officer review
+rule,C41,Raster / unreadable pages listed (coverage honesty),COVERAGE,,,,,,41,1,1,0,Machine-generated: pending officer review
+rule,C42,Range tables add up: row length and totals,CHAINAGE,,,,,,12,0,12,0,Machine-generated: pending officer review
