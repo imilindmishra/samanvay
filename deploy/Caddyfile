@@ -1,0 +1,18 @@
+# Optional ACME contact: add a global block  { email ops@example.in }  above this site block.
+{$DOMAIN} {
+	encode gzip
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	@upload path_regexp upload ^/api/projects/[^/]+/upload$
+	request_body @upload {
+		max_size 1500MB
+	}
+	@notupload not path_regexp ^/api/projects/[^/]+/upload$
+	request_body @notupload {
+		max_size 10MB
+	}
+	reverse_proxy web:8000
+}

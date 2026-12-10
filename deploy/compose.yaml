@@ -1,0 +1,75 @@
+# SAMANVAY full stack: web + worker + Caddy (automatic HTTPS) + nightly backup.
+#   DOMAIN=dpr.example.in docker compose -f deploy/compose.yaml up -d --build
+#   DOMAIN=localhost docker compose -f deploy/compose.yaml up -d --build      # local test (Caddy's own CA)
+name: samanvay
+
+x-app: &app
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  image: samanvay:local
+  restart: unless-stopped
+  environment:
+    SAMANVAY_DB: /data/samanvay.db
+  volumes:
+    - data:/data
+
+services:
+  web:
+    <<: *app
+    command: ["sh", "-c", "python -m samanvay seed-demo --if-empty && exec python -m samanvay serve --host 0.0.0.0 --port 8000"]
+    environment:
+      SAMANVAY_DB: /data/samanvay.db
+      FORWARDED_ALLOW_IPS: "*"          # only Caddy can reach this port (not published)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+    mem_limit: 1g
+
+  worker:
+    <<: *app
+    # T-54: public tender packages copied into the data volume (/data/public_pkgs, deploy/README.md 'Demo projects')
+    # are seeded here once, as read-only demo projects; the worker has the memory for it and the site is already up
+    command: ["sh", "-c", "[ ! -d /data/public_pkgs ] || python tools/seed_demo.py --pkgs /data/public_pkgs --if-empty; exec python -m samanvay worker"]
+    environment:
+      SAMANVAY_DB: /data/samanvay.db
+      SAMANVAY_WORKERS: "1"
+      SAMANVAY_JOB_MEM_MB: "3072"
+      SAMANVAY_JOB_TIMEOUT_S: "1200"
+    depends_on:
+      web:
+        condition: service_healthy
+    mem_limit: 3584m
+
+  backup:
+    <<: *app
+    # first copy after 24 h, then nightly; judges' practice decisions (sandbox_review) are cleared after each copy
+    command: ["sh", "-c", "while true; do sleep 86400; /app/deploy/backup.sh; python tools/judge_accounts.py --reset-sandbox; done"]
+    volumes:
+      - data:/data
+      - backups:/backups
+    mem_limit: 256m
+
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN, e.g. DOMAIN=localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+    mem_limit: 256m
+
+volumes:
+  data:
+  backups:
+  caddy_data:
+  caddy_config:
