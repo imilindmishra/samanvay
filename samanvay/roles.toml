@@ -1,0 +1,95 @@
+# Role detection: keyword patterns (regex, case-insensitive) scored on the first 2 pages (PDF),
+# sheet names (XLSX), slide text (PPTX). weight = points per match (capped per pattern).
+# File name is a weak prior only (name_weight, ≤ 20% of the total).
+
+[settings]
+name_weight = 0.2
+cap_per_pattern = 3
+title_points = 3   # per `title` pattern found in the first 600 characters of page 1
+
+[roles.SCHEDULE_A]
+kind = "pdf"
+text = ['schedule\s*[-–—]?\s*a\b\s*\(see clause', 'site of the project', 'schedule\s*[-–—]\s*a\b']
+name = ['schedule\s*-?\s*a\b']
+
+[roles.SCHEDULE_B]
+kind = "pdf"
+text = ['schedule\s*[-–—]?\s*b\b\s*\(see clause', 'development of the project highway', 'schedule\s*[-–—]\s*b\b']
+name = ['schedule\s*-?\s*b\b']
+
+[roles.SCHEDULE_C]
+kind = "pdf"
+text = ['schedule\s*[-–—]?\s*c\b\s*\(', 'project facilities', 'schedule\s*[-–—]\s*c\b']
+name = ['schedule\s*-?\s*c\b']
+
+[roles.SCHEDULE_D]
+kind = "pdf"
+text = ['schedule\s*[-–—]?\s*d\b\s*\(see clause', 'specifications and standards', 'schedule\s*[-–—]\s*d\b']
+name = ['schedule\s*-?\s*d\b']
+
+[roles.TCS_SCHEDULE]
+kind = "pdf"
+text = ['\d{1,3}\+\d{3}\s+\d{1,3}\+\d{3}\s+\d+\s+tcs\s*-?\s*\d', 'tcs\s*schedule', 'schedule of (typical )?cross[- ]sections?']
+name = ['tcs\s*schedule']
+
+[roles.TCS_DRAWINGS]
+kind = "drawing"
+title = ['typical cross[- ]section']
+text = ['typical cross[- ]section', '\btcs\s*-\s*\d', 'camber']
+name = ['\btcs\b']
+
+[roles.PLAN_PROFILE]
+kind = "drawing"
+title = ['plan\\s*(and|&)\\s*profile']
+text = ['plan\s*(and|&)\s*profile', 'design speed', '\blc\s*=', '\bhip\b']
+name = ['plan\s*(&|and)?\s*profile']
+
+[roles.ROAD_FURNITURE]
+kind = "drawing"
+title = ['road furniture|road marking|signage']
+text = ['road furniture', 'road marking', 'sign\s*board', 'signage']
+name = ['furniture', 'signage', 'marking']
+
+[roles.GAD]
+kind = "drawing"
+title = ['general arrangement']
+text = ['general arrangement', '\bg\.?\s*a\.?\s*d\b', 'span arrangement']
+name = ['\bgad\b', 'general arrangement']
+
+[roles.MAIN_REPORT]
+kind = "pdf"
+title = ['main report|detailed project report|feasibility report']
+text = ['main report', 'detailed project report', 'draft dpr', 'feasibility report']
+name = ['main report', '\bdpr\b']
+
+[roles.PAVEMENT_REPORT]
+kind = "pdf"
+title = ['pavement design report']
+text = ['pavement design', 'design of (flexible|rigid) pavement', '\bmsa\b', 'subgrade']
+name = ['pavement']
+
+[roles.TRAFFIC_REPORT]
+kind = "pdf"
+title = ['traffic survey report|traffic study report']
+text = ['traffic (volume )?(count|survey)', 'origin[- ]destination', 'axle load']
+name = ['traffic']
+
+[roles.COST_ESTIMATE]
+kind = "xlsx"
+text = ['recap', 'abstract', '\babs\b', '\bmes\b', 'boq', 'estimate', 'normative', 'rate analysis', '\bbill']
+name = ['cost', 'estimate', 'boq']
+
+[roles.CURVE_REPORT]
+kind = "xlsx"
+text = ['\bhcr\b', '\bvcr\b', 'curve', 'horizontal', 'vertical']
+name = ['curve']
+
+[roles.PATSC_PPT]
+kind = "pptx"
+text = ['.']
+name = ['patsc', 'ppt']
+
+[roles.ALIGNMENT_KMZ]
+kind = "kmz"
+text = ['.']
+name = ['alignment', 'kmz']

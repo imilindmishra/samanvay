@@ -1,0 +1,229 @@
+# Package-parameter patterns for samanvay.extract.params (T-15).
+#
+# Each [[param]] is one pattern; several patterns may share a name (the fact attribute). Patterns are Python
+# regexes, case-insensitive, matched on ONE visual line (PDF words grouped by baseline; a PPT paragraph or a
+# table row joined with " | "). Every match is kept (not just the first) so C08 can compare within and across
+# documents.
+#   name    fact attribute (entity "param")
+#   regex   capture group 1 = the value; optional named group (?P<u>...) = a unit word (used by kind "cr")
+#   window  {W} in the regex becomes "up to `window` characters that are not digits" (label-to-value gap)
+#   unit    stored with the fact
+#   kind    num (default) | words (two/four/... -> 2/4) | cr (INR crore: "Cr" suffix -> crore, "lakh" -> / 100,
+#           a value >= 100000 -> rupees / 1e7, else crore)
+
+[[param]]
+name = "design_speed_kmph"
+regex = 'design\s+speed{W}(\d{2,3})(?:\s*[-–/]\s*\d{2,3})?\s*(?:km\s*/\s*h|kmph|kph)'
+window = 40
+unit = "km/h"
+
+[[param]]
+name = "lanes"
+regex = '\b(?:to|into)\s+(\d|two|four|six|eight)[\s-]*lan(?:e|ing)\b'
+unit = "lanes"
+kind = "words"
+
+[[param]]
+name = "lanes"
+regex = '\b(\d|two|four|six|eight)[\s-]*laning\s+of\b'
+unit = "lanes"
+kind = "words"
+
+[[param]]
+name = "lanes"
+regex = 'no\.?\s*of\s*lanes{W}(\d)\b'
+window = 10
+unit = "lanes"
+
+[[param]]
+name = "project_length_km"
+regex = '(?:total|project|design)\s+length{W}(\d{1,3}\.\d{1,3})(?![\d+])(?!\s*km\s+(?:lies|falls|passes|in\b))'
+window = 60
+unit = "km"
+
+[[param]]
+name = "row_width_m"
+regex = '(?<!existing )(?:right\s+of\s+way|(?-i:\bP?ROW\b)){W}(\d{2,3}(?:\.\d+)?)\s*m\b'
+window = 25
+unit = "m"
+
+[[param]]
+name = "carriageway_width_m"
+regex = 'carriageway(?:\s+width)?(?:\s*\(m\))?{W}(?:2\s*[x×]\s*)?(\d{1,2}(?:\.\d+)?)\s*m?\b'
+window = 4
+unit = "m"
+
+[[param]]
+name = "paved_shoulder_m"
+regex = 'paved\s+shoulders?(?:\s*\(m\))?{W}(\d(?:\.\d+)?)\s*m?\b'
+window = 4
+unit = "m"
+
+[[param]]
+name = "earthen_shoulder_m"
+regex = 'earthen\s+shoulders?(?:\s*\(m\))?{W}(\d(?:\.\d+)?)\s*m?\b'
+window = 4
+unit = "m"
+
+[[param]]
+name = "median_m"
+regex = 'median(?:\s*\((?:raised|depressed|flush)\))?(?:\s*\(m\))?{W}(\d{1,2}(?:\.\d+)?)\s*m?\b'
+window = 4
+unit = "m"
+
+[[param]]
+name = "design_msa"
+regex = '(?<![\w.\-])(\d{1,3}(?:\.\d+)?)\s*msa\b(?!\s+calculation)'
+unit = "msa"
+
+[[param]]
+name = "design_cbr_pct"
+regex = '(?:design|effective)\s+(?:sub\s*grade\s+)?cbr{W}(\d{1,2}(?:\.\d+)?)\s*%'
+window = 60
+unit = "%"
+
+[[param]]
+name = "growth_rate_pct"
+regex = 'growth(?:\s+rate)?{W}(\d{1,2}(?:\.\d+)?)\s*%'
+window = 40
+unit = "%"
+
+[[param]]
+name = "vdf"
+regex = '(?:average\s+vdf|vehicle\s+damage\s+factor){W}(\d{1,2}\.\d+)'
+window = 10
+unit = ""
+
+[[param]]
+name = "ldf"
+regex = '(?:\bldf\b|lane\s+distribution\s+factor)(?:\s*\([^)]*\))?{W}(0\.\d+|1\.0+)\b'
+window = 5
+unit = ""
+
+[[param]]
+name = "design_period_years"
+regex = 'design\s+(?:period|life){W}(\d{1,2})\s*(?:years?|yrs)'
+window = 15
+unit = "years"
+
+# Traffic counts: a year (1990-2099) is never the count; years between the label and the count are skipped
+# ('CVPD (2024) 1910'), so a header row of years gives nothing. CVPD: a threshold ('CVPD > 10,000') is not a count;
+# a figure before 'CVPD' must be >= 100 (not a section / code number such as 'section 1 CVPD', 'SP 84 CVPD').
+[[param]]
+name = "aadt_veh"
+regex = '(?:\baadt\b|\badt\b|average\s+daily\s+traffic)(?:\s*\((?:a?adt|vehicles?|veh)\))?(?:{W}(?:199|20\d)\d\b)*{W}(?!(?:199|20\d)\d\b)(\d{1,3}(?:,\d{2,3})+|\d{3,6})\b(?!\s*pcu)'
+window = 8
+unit = "veh/day"
+
+[[param]]
+name = "aadt_veh"
+regex = '(?<![\d.,])(?!(?:199|20\d)\d\b)(\d{1,3}(?:,\d{2,3})+|\d{3,6})\s*a?adt\b'
+unit = "veh/day"
+
+[[param]]
+name = "cvpd"
+regex = '\bcvpd\b(?!\s*\(\s*pcu)(?![^\d\n]{0,10}?(?:[<>≥≤]|more\s+than|less\s+than|exceed|above|below|over\b|up\s*to))(?:{W}(?:199|20\d)\d(?:\s*[-–/]\s*\d{2,4})?\b)*{W}(?!(?:199|20\d)\d\b)(\d{1,3}(?:,\d{2,3})+|\d{3,6})\b(?!\s*(?:%|pcu))'
+window = 8
+unit = "veh/day"
+
+[[param]]
+name = "cvpd"
+regex = '(?<![\d.,:])(?<!sp\s)(?<!sp-)(?<!no\.\s)(?<!section\s)(?<!hs-)(?<![<>≥≤=]\s)(?<![<>≥≤=])(?<!than\s)(?<!exceeding\s)(?<!above\s)(?<!below\s)(?<!over\s)(?!(?:199|20\d)\d\b)(\d{1,3}(?:,\d{2,3})+|\d{3,6})\s*cvpd\b'
+unit = "veh/day"
+
+[[param]]
+name = "aadt_pcu"
+regex = '(?<![\d.,])(?!(?:199|20\d)\d\b)(\d{1,3}(?:,\d{2,3})+|\d{4,6})\s*pcus?\s*/?\s*(?:day|per\s+day)'
+unit = "PCU/day"
+
+[[param]]
+name = "aadt_pcu"
+regex = '\bpcu\b(?:{W}(?:199|20\d)\d\b)*{W}(?!(?:199|20\d)\d\b)(\d{1,3}(?:,\d{2,3})+|\d{4,6})\b'
+window = 25
+unit = "PCU/day"
+
+[[param]]
+name = "tpc_cr"
+regex = '(?<!of )total\s+project\s+cost(?![^\d\n]{0,25}?(?:per\s*(?:km|kilomet)|/\s*km)){W}([\d,]+(?:\.\d+)?)\s*(?P<u>cr(?:ores?)?\b)?'
+window = 40
+unit = "INR Cr"
+kind = "cr"
+
+[[param]]
+name = "civil_cost_cr"
+regex = '(?<!on )(?<!estimated )(?:total\s+)?civil\s+(?:construction\s+)?cost(?!\s+(?:per|incl|with|\+))(?![^\d\n]{0,25}?(?:per\s*(?:km|kilomet)|/\s*km)){W}([\d,]+(?:\.\d+)?)\s*(?P<u>cr(?:ores?)?\b)?'
+window = 30
+unit = "INR Cr"
+kind = "cr"
+
+[[param]]
+name = "gst_pct"
+regex = '\bgst\s*@\s*(\d{1,2}(?:\.\d+)?)\s*%'
+unit = "%"
+
+[[param]]
+name = "crust_bc_mm"
+regex = '^\W*(?:bituminous\s+concrete|bc)\b(?:\s*\(bc\))?{W}(\d{2,3})(?:\s*mm)?\s*$'
+window = 25
+unit = "mm"
+
+[[param]]
+name = "crust_dbm_mm"
+regex = '^\W*(?:dense\s+bituminous\s+macadam|dbm)\b(?:\s*\(dbm\))?{W}(\d{2,3})(?:\s*mm)?\s*$'
+window = 25
+unit = "mm"
+
+[[param]]
+name = "crust_wmm_mm"
+regex = '^\W*(?:(?:geogrid\s+)?reinforced\s+)?(?:wet\s+mix\s+macadam|wmm)\b(?:\s*\(wmm\))?{W}(\d{2,3})(?:\s*mm)?\s*$'
+window = 25
+unit = "mm"
+
+[[param]]
+name = "crust_gsb_mm"
+regex = '^\W*(?:granular\s+sub[\s-]*base|gsb)\b(?:\s*\(gsb\))?{W}(\d{2,3})(?:\s*mm)?\s*$'
+window = 25
+unit = "mm"
+
+[[param]]
+name = "crust_subgrade_mm"
+regex = '^\W*sub\s*grade{W}(\d{3})(?:\s*mm)?\s*$'
+window = 10
+unit = "mm"
+
+# Cost break-up (entity cost_component, attribute amount, key_struct = component name below): a line or table row
+# "<serial> <label> <amount>" ending in one amount, with Rs/Cr/lakh on the line or a cost header above it
+# ("Amount (Rs. Cr.)", "Abstract of Cost"). The label must name exactly one component (two: ambiguous, not read);
+# totals, percentages, rates (per ...) are not components. The estimate's recap lines are named the same way (C07-SPLIT).
+# Regexes are searched in the label, case-insensitive; keep them generic DPR vocabulary.
+[components]
+main_carriageway = ['main\s+carriageway', 'road\s*works?\s*[-–]?\s*(?:main|mcw)\b']
+service_road = ['service\s+roads?', 'slip\s+roads?']
+drain = ['\bdrain(?:s|age)?\b']
+miscellaneous = ['miscellaneous']
+signs_markings = ['traffic\s+signs?', 'road\s+markings?', 'signs?\s*(?:&|and)\s*markings?', 'road\s+furniture']
+re_wall = ['reinforced\s+earth', '\b(?:re|rs)\s*walls?\b']
+grade_separated = ['grade[\s-]*separat']
+major_bridge = ['major\s+bridges?']
+minor_bridge = ['minor\s+bridges?']
+culvert = ['culverts?']
+toe_wall = ['toe\s*walls?']
+breast_wall = ['breast\s*walls?']
+retaining_wall = ['retaining\s*walls?']
+junction = ['junctions?', 'intersections?']
+lighting = ['lighting', 'illumination']
+tolling = ['toll(?:ing)?\b', 'free\s+flow']
+bus_bay = ['bus[\s-]*(?:lay[\s-]*)?bays?']
+truck_layby = ['truck[\s-]*lay']
+rest_area = ['rest\s+areas?', 'wayside\s+amenit']
+environment = ['environment(?:al)?\s+(?:mitigation|management|protection)']
+land_acquisition = ['land\s+acquisition']
+forest_clearance = ['forest\s+clearance', 'compensatory\s+afforestation']
+utility_shifting = ['utilit(?:y|ies)\s+shifting', 'shifting\s+of\s+utilit']
+road_safety = ['road\s+safety']
+protection_work = ['protection\s+works?']
+
+# Cited codes (entity code_ref, attribute edition, key_struct = normalised code id, value = edition year or empty).
+[codes]
+irc = '\b(IRC|IS)\s*[:\-.\s]\s*(?:(SP)\s*[:\-.\s]\s*)?(\d{1,4})(?!\d)(?:(?:\s*[-–:,(]\s*|\s+)(19[5-9]\d|20[0-4]\d)(?!\d))?'
+morth = '\bMO(?:S)?RT\s*&?\s*H\b[^.\n]{0,80}?\b(\d)(?:st|nd|rd|th)\s+revision|\bMO(?:S)?RT\s*&?\s*H\b[^.\n]{0,80}?\b(fourth|fifth|sixth)\s+revision'
