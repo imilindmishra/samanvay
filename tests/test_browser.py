@@ -51,7 +51,7 @@ class JudgePath(unittest.TestCase):
         self.assertIn("critical", page.locator(".finding-row").first.inner_text().lower())
         page.locator(".finding-row").first.click()
         page.locator("#card").get_by_text(LABEL).first.wait_for()
-        page.get_by_role("tab", name="Agreement").click()
+        page.get_by_role("link", name="Agreement").click()
         page.locator("table.matrix").wait_for()
         self.assertGreater(page.locator("td.mx-differs").count(), 0)
         page.goto(f"{base}/#/coverage/{self.run_id}")
@@ -65,6 +65,9 @@ class JudgePath(unittest.TestCase):
         page.goto(f"{base}/#/findings/{self.run_id}")
         page.locator(".finding-row").first.click()
         page.locator("#card").get_by_role("button", name="Accept").first.click()
+        back = page.get_by_role("button", name="Back to the list")   # phone: the list and the finding are two screens
+        if back.is_visible():
+            back.click()
         page.locator(".finding-row").first.get_by_text("Accepted by judge1").wait_for()
         r = page.request.get(f"{base}/api/runs/{self.run_id}/export/docx")
         self.assertEqual(r.status, 200)
