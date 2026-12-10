@@ -14,7 +14,7 @@ review". SAMANVAY makes no cloud calls and uses no cloud AI.
    the conflicting values highlighted, and the rule and clause card above them (finding 1 below).
 3. Other read-only, pre-processed projects: https://$DOMAIN/#/projects (NH-515 Pkg-3 with its GAD drawings,
    NH-744A, a synthetic package).
-4. On the synthetic package, the **Agreement** tab shows each figure the package states more than once (cost, design speed,
+4. On the synthetic package, the **Agreement** screen shows each figure the package states more than once (cost, design speed,
    traffic, length) in every document that states it; a red cell differs and opens its evidence.
 5. To try accept / modify / reject (keys `A`, `M`, `R`), sign in with a judge account (below). Judges' decisions go
    to a practice sandbox, never to the official review log.
