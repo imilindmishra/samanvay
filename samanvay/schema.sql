@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS evidence (
 );
 CREATE TABLE IF NOT EXISTS review (
   id INTEGER PRIMARY KEY, finding_id INTEGER NOT NULL REFERENCES finding(id), officer TEXT NOT NULL,
-  verdict TEXT NOT NULL CHECK (verdict IN ('ACCEPT','REJECT','MODIFY','NOTE')), reason TEXT,
+  verdict TEXT NOT NULL CHECK (verdict IN ('ACCEPT','REJECT','MODIFY','NOTE','REOPEN')), reason TEXT,
   new_severity TEXT, ts TEXT NOT NULL, prev_hash TEXT, hash TEXT NOT NULL
 );
 CREATE TRIGGER IF NOT EXISTS review_no_update BEFORE UPDATE ON review

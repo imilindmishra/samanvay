@@ -43,6 +43,29 @@ def append_review(c, finding_id, officer, verdict, reason=None, new_severity=Non
         raise
 
 
+def allow_reopen(c):
+    """Stores created before the REOPEN (undo) verdict: widen the verdict CHECK in place. Rows, ids, hashes and the
+    append-only triggers are untouched (sqlite.org/lang_altertable.html, the writable_schema way to relax a CHECK)."""
+    old, new = "'MODIFY','NOTE')", "'MODIFY','NOTE','REOPEN')"
+    names = [r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name IN (?,?)"
+                                     " AND instr(sql, ?) > 0", (*TABLES, old))]
+    if not names:
+        return
+    c.execute("BEGIN IMMEDIATE")
+    try:
+        v = c.execute("PRAGMA schema_version").fetchone()[0]
+        c.execute("PRAGMA writable_schema = ON")
+        c.execute(f"UPDATE sqlite_master SET sql = replace(sql, ?, ?) WHERE type='table' AND name IN ({','.join('?' * len(names))})",
+                  (old, new, *names))
+        c.execute(f"PRAGMA schema_version = {v + 1}")  # every open connection reloads the schema
+        c.execute("PRAGMA writable_schema = OFF")
+        c.commit()
+    except Exception:
+        c.rollback()
+        c.execute("PRAGMA writable_schema = OFF")
+        raise
+
+
 def verify(c, table="review"):
     """Walk the chain in id order. Returns (ok, rows, first_bad_id or None)."""
     assert table in TABLES

@@ -49,12 +49,13 @@ def run_info(c, run_id):
 
 
 def latest_decisions(c, run_id, table="review", officer=None):
-    """{finding_id: latest ACCEPT/MODIFY/REJECT row} (NOTE rows do not decide)."""
+    """{finding_id: latest ACCEPT/MODIFY/REJECT row} (NOTE rows do not decide; a latest REOPEN = undone = no decision)."""
     assert table in ("review", "sandbox_review")
     q = (f"SELECT * FROM {table} WHERE id IN (SELECT MAX(id) FROM {table} WHERE verdict!='NOTE'"
          " AND finding_id IN (SELECT id FROM finding WHERE run_id=?)" + (" AND officer=?" if officer else "")
          + " GROUP BY finding_id)")
-    return {r["finding_id"]: dict(r) for r in c.execute(q, [run_id] + ([officer] if officer else []))}
+    return {r["finding_id"]: dict(r) for r in c.execute(q, [run_id] + ([officer] if officer else []))
+            if r["verdict"] != "REOPEN"}
 
 
 def _loc(s):

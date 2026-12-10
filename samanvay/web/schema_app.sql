@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS membership (
 -- review (audit.append_review(..., table="sandbox_review")); not append-only, so T-54 can reset it nightly.
 CREATE TABLE IF NOT EXISTS sandbox_review (
   id INTEGER PRIMARY KEY, finding_id INTEGER NOT NULL REFERENCES finding(id), officer TEXT NOT NULL,
-  verdict TEXT NOT NULL CHECK (verdict IN ('ACCEPT','REJECT','MODIFY','NOTE')), reason TEXT,
+  verdict TEXT NOT NULL CHECK (verdict IN ('ACCEPT','REJECT','MODIFY','NOTE','REOPEN')), reason TEXT,
   new_severity TEXT, ts TEXT NOT NULL, prev_hash TEXT, hash TEXT NOT NULL
 );
 -- T-50: upload jobs. The web process only inserts rows; `samanvay worker` claims and runs them (samanvay/jobs.py).

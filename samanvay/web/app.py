@@ -6,8 +6,9 @@ except projects with visibility 'public-demo', which anyone may read but nobody 
 Route handlers get the DB and user with `Depends(ctx)`; use `project_for_read(...)` / `run_for_read(...)`
 for access checks.
 
-Review (T-29): POST /api/review {finding_id, verdict ACCEPT|REJECT|MODIFY|NOTE, reason, new_severity, new_text} and
-POST /api/review/bulk {finding_ids, verdict ACCEPT|NOTE}; the officer is the logged-in account. Officers/admins
+Review (T-29): POST /api/review {finding_id, verdict ACCEPT|REJECT|MODIFY|NOTE|REOPEN, reason, new_severity, new_text} and
+POST /api/review/bulk {finding_ids, verdict ACCEPT|NOTE}; the officer is the logged-in account. REOPEN undoes the
+decision: the finding reads as pending again everywhere, the row stays in the history. Officers/admins
 write the hash-chained `review` table (member, non-demo projects); viewers (judges) write `sandbox_review`, so the
 real audit log stays clean. GET /api/finding/<id> is the review card (why, clause cards, evidence, history).
 Evidence images follow samanvay/evidence_store.py; exports: GET /api/runs/<run>/export/<fmt>?final=1 (exports.py).
@@ -21,7 +22,8 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from samanvay import LABEL, audit, evidence_store, exports, netguard
+from samanvay import LABEL, audit, evidence_store, exports, jobs, netguard
+from samanvay.docnames import NAMES
 from samanvay.web import auth, upload
 
 STATIC = Path(__file__).with_name("static")
@@ -78,7 +80,9 @@ async def _safe(call_next, request):
 def create_app(db_path=None):
     netguard.install()
     db_path = db_path or auth.DEFAULT_DB
-    auth.connect(db_path).close()  # create tables once
+    c0 = auth.connect(db_path)  # create tables once
+    audit.allow_reopen(c0)
+    c0.close()
     data_dir = Path(db_path).resolve().parent
     attempts, lock = defaultdict(deque), threading.Lock()  # ponytail: per-process login limiter; shared store if >1 web worker
 
@@ -207,7 +211,12 @@ def create_app(db_path=None):
         elif u is not None:
             q += " OR p.id IN (SELECT project_id FROM membership WHERE user_id=?)"
             args = [u["id"]]
-        return [dict(r) for r in c.execute(q + " ORDER BY p.name", args)]
+        rows = [dict(r) for r in c.execute(q + " ORDER BY p.name", args)]
+        for r in rows:
+            j = c.execute("SELECT * FROM job WHERE project_id=? AND status IN ('queued','running') ORDER BY id DESC LIMIT 1",
+                          (r["id"],)).fetchone()
+            r["active_job"] = j and {k: jobs.as_dict(j)[k] for k in ("id", "status", "docs_done", "docs_total")}
+        return rows
 
     @app.get("/api/runs")
     def runs(project: str, cx=Depends(ctx)):
@@ -244,6 +253,8 @@ def create_app(db_path=None):
                   " WHERE e.finding_id=f.id AND x.doc_id=?)"); args.append(document)
         rows = [dict(r) for r in c.execute(q + f" ORDER BY {SEV_ORDER}, f.confidence DESC, f.id", args)]
         for r in rows:
+            if r["review_verdict"] == "REOPEN":  # decision undone: pending again
+                r.update({f"review_{k}": None for k in cols})
             r["label"] = r.get("label") or LABEL
             r["obs"] = exports.obs_id(r["id"])
         return rows
@@ -257,15 +268,19 @@ def create_app(db_path=None):
             " SUM(CASE WHEN p.text_chars > 0 THEN 1 ELSE 0 END) AS text_pages,"
             " (SELECT COUNT(*) FROM extract x WHERE x.doc_id=d.id) AS extracts"
             " FROM document d LEFT JOIN page p ON p.doc_id=d.id WHERE d.run_id=? GROUP BY d.id ORDER BY d.id", (run,))
-        rules = c.execute("SELECT * FROM rule_stat WHERE run_id=? ORDER BY rule_id", (run,))
-        return {"documents": [dict(r) for r in docs], "rules": [dict(r) for r in rules]}
+        rules = c.execute("SELECT s.*, r.title, r.family FROM rule_stat s LEFT JOIN rule r ON r.id=s.rule_id"
+                          " WHERE s.run_id=? ORDER BY s.rule_id", (run,))
+        return {"documents": [{**dict(r), "name": NAMES.get(r["role"])} for r in docs], "rules": [dict(r) for r in rules]}
 
     @app.get("/api/runs/{run}/meta")
     def run_meta(run: int, cx=Depends(ctx)):
         c, u = cx
         r = run_for_read(c, u, run)
-        p = c.execute("SELECT name FROM project WHERE id=?", (r["project_id"],)).fetchone()
-        return {"run": run, "project": p["name"] if p else "", "started": r["started"]}
+        p = c.execute("SELECT name, visibility FROM project WHERE id=?", (r["project_id"],)).fetchone()
+        n = dict(c.execute("SELECT status, COUNT(*) FROM finding WHERE run_id=? GROUP BY status", (run,)).fetchall())
+        return {"run": run, "project": p["name"] if p else "", "started": r["started"], "project_id": r["project_id"],
+                "visibility": p["visibility"] if p else None, "names": NAMES,
+                "counts": {"findings": n.get("FINDING", 0), "not_verifiable": n.get("NOT_VERIFIABLE", 0)}}
 
     @app.get("/api/runs/{run}/matrix")
     def agreement_matrix(run: int, cx=Depends(ctx)):
@@ -283,7 +298,6 @@ def create_app(db_path=None):
         m = matrix(c, run)
         for k, row in m.items():
             row["outcome"] = {role: out.get(f"{k}@{role}") for role in row["documents"]}
-        from samanvay.docnames import NAMES
         return {"params": {k: v for k, v in m.items() if v["documents"]}, "names": NAMES}
 
     @app.get("/api/runs/{run}/diff/{old}")
@@ -378,8 +392,10 @@ def create_app(db_path=None):
 
     def check_review(verdict, reason, new_severity, new_text):
         reason, new_text = (reason or "").strip(), (new_text or "").strip()
-        if verdict not in ("ACCEPT", "REJECT", "MODIFY", "NOTE"):
+        if verdict not in ("ACCEPT", "REJECT", "MODIFY", "NOTE", "REOPEN"):
             raise HTTPException(422, "bad verdict")
+        if verdict == "REOPEN":
+            reason = reason or "Decision undone"
         if len(reason) > 2000 or len(new_text) > 1000:
             raise HTTPException(422, "text too long")
         if verdict in ("REJECT", "MODIFY", "NOTE") and not reason:
