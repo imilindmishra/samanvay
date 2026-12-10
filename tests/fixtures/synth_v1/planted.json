@@ -1,0 +1,502 @@
+[
+ {
+  "id": "D01",
+  "family": "CHAINAGE",
+  "doc": "09_main_report.pdf",
+  "role": "MAIN_REPORT",
+  "expected_rule": "C01",
+  "description": "Main report states project end Ch. 40+150 and length 30.150 km; all schedules say 40+000 / 30.000 km",
+  "page": 2,
+  "text": "40+150 ... 30.150 km",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D02",
+  "family": "CHAINAGE",
+  "doc": "05_tcs_schedule.pdf",
+  "role": "TCS_SCHEDULE",
+  "expected_rule": "C02",
+  "description": "TCS schedule gap of 60 m between two consecutive rows",
+  "page": 1,
+  "text": "16+210 / 16+270",
+  "may_also_trigger": [
+   "C05"
+  ]
+ },
+ {
+  "id": "D03",
+  "family": "CHAINAGE",
+  "doc": "05_tcs_schedule.pdf",
+  "role": "TCS_SCHEDULE",
+  "expected_rule": "C02",
+  "description": "TCS schedule overlap of 50 m between two consecutive rows",
+  "page": 1,
+  "text": "21+000 / 20+950",
+  "may_also_trigger": [
+   "C05"
+  ]
+ },
+ {
+  "id": "D04",
+  "family": "CHAINAGE",
+  "doc": "05_tcs_schedule.pdf",
+  "role": "TCS_SCHEDULE",
+  "expected_rule": "C02",
+  "description": "TCS schedule row: stated length is 90 m more than To - From",
+  "page": 1,
+  "text": "18+810-19+310 length 590",
+  "may_also_trigger": [
+   "C05"
+  ]
+ },
+ {
+  "id": "D05",
+  "family": "CHAINAGE",
+  "doc": "02_schedule_B.pdf",
+  "role": "SCHEDULE_B",
+  "expected_rule": "C05",
+  "description": "Sch B service road table: stated total exceeds the sum of the rows by 100 m",
+  "page": 2,
+  "text": "Total 8500",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D06",
+  "family": "CHAINAGE",
+  "doc": "02_schedule_B.pdf",
+  "role": "SCHEDULE_B",
+  "expected_rule": "C23",
+  "description": "Sch B service road row written with From > To (reversed)",
+  "page": 2,
+  "text": "21+000 20+000",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D07",
+  "family": "STRUCTURE",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C03",
+  "description": "Box culvert in Sch B at Ch. 26+150 missing from the estimate Culvert sheet",
+  "sheet": "Culvert",
+  "cell": "B10:B11",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D08",
+  "family": "STRUCTURE",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C03",
+  "description": "Estimate Bridge sheet has a minor bridge at Ch. 35+050 that is not in Sch B",
+  "sheet": "Bridge",
+  "cell": "B8",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D09",
+  "family": "STRUCTURE",
+  "doc": "07_plan_profile.pdf",
+  "role": "PLAN_PROFILE",
+  "expected_rule": "C03",
+  "description": "PUP at Ch. 30+820 (Sch B) has no callout on the plan & profile sheet",
+  "page": 5,
+  "text": "no callout near CHAINAGE:30+820",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D10",
+  "family": "STRUCTURE",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C04",
+  "description": "Minor bridge Ch. 21+640: estimate span 1 x 18.0 m vs Sch B 1 x 15.0 m",
+  "sheet": "Bridge",
+  "cell": "G6",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D11",
+  "family": "STRUCTURE",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C04",
+  "description": "Minor bridge Ch. 33+410: estimate deck width 24.0 m vs Sch B 24.5 m",
+  "sheet": "Bridge",
+  "cell": "I7",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D12",
+  "family": "STRUCTURE",
+  "doc": "07_plan_profile.pdf",
+  "role": "PLAN_PROFILE",
+  "expected_rule": "C04",
+  "description": "Box culvert Ch. 13+050: P&P callout SPAN 1X3m vs Sch B 2 x 3.0 m",
+  "page": 1,
+  "text": "SPAN: 1X3m",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D13",
+  "family": "STRUCTURE",
+  "doc": "02_schedule_B.pdf",
+  "role": "SCHEDULE_B",
+  "expected_rule": "C24",
+  "description": "Sch B box culvert table lists Ch. 18+400 and again Ch. 18+420 (duplicate within 50 m)",
+  "page": 5,
+  "text": "18+400 and 18+420",
+  "may_also_trigger": [
+   "C03"
+  ]
+ },
+ {
+  "id": "D14",
+  "family": "STRUCTURE",
+  "doc": "02_schedule_B.pdf",
+  "role": "SCHEDULE_B",
+  "expected_rule": "C38",
+  "description": "Box culvert Ch. 22+700 is 2 x 3.5 m (7.0 m > 6 m) but classed as a culvert, consistently in all documents",
+  "page": 5,
+  "text": "2 x 3.5",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D15",
+  "family": "STRUCTURE",
+  "doc": "09_main_report.pdf",
+  "role": "MAIN_REPORT",
+  "expected_rule": "C03",
+  "description": "Main report structure summary says 4 minor bridges; Sch B lists 3",
+  "page": 2,
+  "text": "Minor Bridge 4",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D16",
+  "family": "DIMENSION",
+  "doc": "02_schedule_B.pdf",
+  "role": "SCHEDULE_B",
+  "expected_rule": "C14",
+  "description": "VUP Ch. 27+900 minimum vertical clearance 5.0 m < 5.5 m (SP:84 2.10.2), consistently in Sch B and GAD",
+  "page": 2,
+  "text": "5.00",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D17",
+  "family": "DIMENSION",
+  "doc": "02_schedule_B.pdf",
+  "role": "SCHEDULE_B",
+  "expected_rule": "C14",
+  "description": "LVUP Ch. 36+240 clear span 1 x 10.5 m < 12 m horizontal clearance (SP:84 2.10.2), consistently in all documents",
+  "page": 2,
+  "text": "1 x 10.5",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D18",
+  "family": "COMPLIANCE",
+  "doc": "01_schedule_A.pdf",
+  "role": "SCHEDULE_A",
+  "expected_rule": "C17",
+  "description": "Sch A Annex-II proposed ROW 45 m for Ch. 22+000-24+000, below 60 m and not listed in Sch D deviations",
+  "page": 3,
+  "text": "22+000 24+000 45.0",
+  "may_also_trigger": [
+   "C08"
+  ]
+ },
+ {
+  "id": "D19",
+  "family": "COMPLIANCE",
+  "doc": "06_tcs_drawings.pdf",
+  "role": "TCS_DRAWINGS",
+  "expected_rule": "C15",
+  "description": "TCS-2 drawing paved shoulder 1.5 m < 2.5 m (SP:84 Table 2.3); Sch B/D say 2.5 m",
+  "page": 3,
+  "text": "PAVED SHOULDER 1.500",
+  "may_also_trigger": [
+   "C08"
+  ]
+ },
+ {
+  "id": "D20",
+  "family": "GAD",
+  "doc": "08_gad_structures.pdf",
+  "role": "GAD",
+  "expected_rule": "C04",
+  "description": "GAD of major bridge Ch. 14+250 shows 3 x 32.0 m (dimension chain agrees); Sch B 3 x 30.0 m",
+  "page": 2,
+  "text": "3 x 32.000 m",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D21",
+  "family": "GAD",
+  "doc": "08_gad_structures.pdf",
+  "role": "GAD",
+  "expected_rule": "C04",
+  "description": "GAD of minor bridge Ch. 12+180 shows overall deck width 24.0 m; Sch B 24.5 m",
+  "page": 1,
+  "text": "24.000 m",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D22",
+  "family": "GAD",
+  "doc": "08_gad_structures.pdf",
+  "role": "GAD",
+  "expected_rule": "C04",
+  "description": "GAD of LVUP Ch. 19+060 shows vertical clearance 4.5 m; Sch B 4.0 m",
+  "page": 4,
+  "text": "4.500 m",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D23",
+  "family": "GAD",
+  "doc": "08_gad_structures.pdf",
+  "role": "GAD",
+  "expected_rule": "C03",
+  "description": "SVUP Ch. 24+380 in Sch B has no GAD sheet",
+  "text": "no sheet for SVUP 24+380 (expected between the LVUP 19+060 and VUP 27+900 sheets)",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D24",
+  "family": "GAD",
+  "doc": "08_gad_structures.pdf",
+  "role": "GAD",
+  "expected_rule": "C03",
+  "description": "GAD sheet for a minor bridge at Ch. 28+450 that is not in Sch B",
+  "page": 7,
+  "text": "MINOR BRIDGE AT CH. 28+450",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D25",
+  "family": "GEOMETRY",
+  "doc": "12_curve_report.xlsx",
+  "role": "CURVE_REPORT",
+  "expected_rule": "C09",
+  "description": "Horizontal curve Ch. 23+300 radius 230 m < 250 m absolute minimum and not in Sch D Table D1",
+  "sheet": "HCR",
+  "cell": "E10",
+  "may_also_trigger": [
+   "C35"
+  ]
+ },
+ {
+  "id": "D26",
+  "family": "GEOMETRY",
+  "doc": "12_curve_report.xlsx",
+  "role": "CURVE_REPORT",
+  "expected_rule": "C10",
+  "description": "Curve Ch. 31+100: curve report design speed 100 km/h but Sch D Table D1 restricts it to 80 km/h",
+  "sheet": "HCR",
+  "cell": "H13",
+  "may_also_trigger": [
+   "C09"
+  ]
+ },
+ {
+  "id": "D27",
+  "family": "GEOMETRY",
+  "doc": "12_curve_report.xlsx",
+  "role": "CURVE_REPORT",
+  "expected_rule": "C11",
+  "description": "Curve Ch. 28+800 superelevation 8.0% > 7% maximum",
+  "sheet": "HCR",
+  "cell": "I12",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D28",
+  "family": "GEOMETRY",
+  "doc": "12_curve_report.xlsx",
+  "role": "CURVE_REPORT",
+  "expected_rule": "C12",
+  "description": "Vertical grade 3.60% between PVI Ch. 22+000 and 24+000 > 3.3% limiting gradient",
+  "sheet": "VCR",
+  "cell": "E10",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D29",
+  "family": "BOQ",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C06",
+  "description": "Abs-MCW Bituminous Concrete amount is a hard-coded constant (6% above qty x rate)",
+  "sheet": "Abs-MCW",
+  "cell": "G11",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D30",
+  "family": "BOQ",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C06",
+  "description": "RECAP check cell holds a #REF! formula (deleted reference) with cached #REF!",
+  "sheet": "RECAP",
+  "cell": "E14",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D31",
+  "family": "BOQ",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C06",
+  "description": "Grade Separator sheet sub-total SUM range omits the last structure row",
+  "sheet": "Grade Separator",
+  "cell": "K10",
+  "may_also_trigger": [
+   "C03"
+  ]
+ },
+ {
+  "id": "D32",
+  "family": "BOQ",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C24",
+  "description": "Abs-MCW tack coat item listed twice (same description, quantity and rate)",
+  "sheet": "Abs-MCW",
+  "cell": "D12:D13",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D33",
+  "family": "CROSS-PARAM",
+  "doc": "09_main_report.pdf",
+  "role": "MAIN_REPORT",
+  "expected_rule": "C08",
+  "description": "Main report design speed 80 km/h; Sch D and drawings say 100 km/h",
+  "page": 2,
+  "text": "80 km/h",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D34",
+  "family": "CROSS-PARAM",
+  "doc": "09_main_report.pdf",
+  "role": "MAIN_REPORT",
+  "expected_rule": "C07",
+  "description": "Main report Total Project Cost differs from the estimate RECAP TPC by Rs 12.50 Cr",
+  "page": 2,
+  "text": "TPC 360.45",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D35",
+  "family": "CROSS-PARAM",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C19",
+  "description": "Sch C lists 2 bus bays; estimate Abs-Bus Bay provides 1",
+  "sheet": "Abs-Bus Bay",
+  "cell": "B5",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D36",
+  "family": "CROSS-PARAM",
+  "doc": "11_cost_estimate.xlsx",
+  "role": "COST_ESTIMATE",
+  "expected_rule": "C20",
+  "description": "Sch B lists 5 junctions; estimate Abs-Junction provides 4",
+  "sheet": "Abs-Junction",
+  "cell": "B5",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D37",
+  "family": "CROSS-PARAM",
+  "doc": "10_pavement_report.pdf",
+  "role": "PAVEMENT_REPORT",
+  "expected_rule": "C25",
+  "description": "Pavement report designs for 30 msa; main report and Sch B state 50 msa",
+  "page": 1,
+  "text": "30 msa",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D38",
+  "family": "COMPLIANCE",
+  "doc": "10_pavement_report.pdf",
+  "role": "PAVEMENT_REPORT",
+  "expected_rule": "C26",
+  "description": "Pavement report adopts design subgrade CBR 18% > 15% cap (MoRTH circular)",
+  "page": 1,
+  "text": "design subgrade CBR adopted is 18%",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D39",
+  "family": "EDITION",
+  "doc": "04_schedule_D.pdf",
+  "role": "SCHEDULE_D",
+  "expected_rule": "C18",
+  "description": "Sch D cites IRC:SP:84-2014 (superseded by the 2019 edition)",
+  "page": 1,
+  "text": "IRC:SP:84-2014",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D40",
+  "family": "EDITION",
+  "doc": "04_schedule_D.pdf",
+  "role": "SCHEDULE_D",
+  "expected_rule": "C18",
+  "description": "Sch D cites IRC:SP:73-2018 (two-lane manual) for a four-lane project",
+  "page": 1,
+  "text": "IRC:SP:73-2018",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D41",
+  "family": "COMPLETENESS",
+  "doc": "09_main_report.pdf",
+  "role": "MAIN_REPORT",
+  "expected_rule": "C29",
+  "description": "Main report mentions a foreign highway NH-998Y / Sampleganj town (copy-paste)",
+  "page": 2,
+  "text": "NH-998Y",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D42",
+  "family": "COMPLETENESS",
+  "doc": "06_tcs_drawings.pdf",
+  "role": "TCS_DRAWINGS",
+  "expected_rule": "C40",
+  "description": "TCS drawings carry REV R0 dated 15-03-2025; every other document is R2 dated 01-12-2026",
+  "page": 1,
+  "text": "REV: R0 DATE: 15-03-2025",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D43",
+  "family": "COVERAGE",
+  "doc": "09_main_report.pdf",
+  "role": "MAIN_REPORT",
+  "expected_rule": "C41",
+  "description": "Main report has one raster-only page (scanned annexure, no text layer)",
+  "page": 4,
+  "text": "image-only page",
+  "may_also_trigger": []
+ },
+ {
+  "id": "D44",
+  "family": "KMZ",
+  "doc": "13_alignment.kmz",
+  "role": "ALIGNMENT_KMZ",
+  "expected_rule": "C33",
+  "description": "KMZ centreline ends 400 m short (29.600 km vs 30.000 km in Sch A/B)",
+  "text": "Proposed Centreline ends at about Ch. 39+600",
+  "may_also_trigger": []
+ }
+]

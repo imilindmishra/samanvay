@@ -1,0 +1,3375 @@
+{
+ "package": "synth_clean",
+ "seed": 7,
+ "files": {
+  "01_schedule_A.pdf": "SCHEDULE_A",
+  "02_schedule_B.pdf": "SCHEDULE_B",
+  "03_schedule_C.pdf": "SCHEDULE_C",
+  "04_schedule_D.pdf": "SCHEDULE_D",
+  "05_tcs_schedule.pdf": "TCS_SCHEDULE",
+  "06_tcs_drawings.pdf": "TCS_DRAWINGS",
+  "07_plan_profile.pdf": "PLAN_PROFILE",
+  "08_gad_structures.pdf": "GAD",
+  "09_main_report.pdf": "MAIN_REPORT",
+  "10_pavement_report.pdf": "PAVEMENT_REPORT",
+  "11_cost_estimate.xlsx": "COST_ESTIMATE",
+  "12_curve_report.xlsx": "CURVE_REPORT",
+  "13_alignment.kmz": "ALIGNMENT_KMZ"
+ },
+ "docs": {
+  "01_schedule_A.pdf": {
+   "role": "SCHEDULE_A",
+   "limits": {
+    "start_m": 10000,
+    "end_m": 40000,
+    "length_km": 30.0
+   },
+   "stretches": [
+    {
+     "from_m": 10000,
+     "to_m": 20000,
+     "district": "Demopur/Exampleland",
+     "lanes": "Two-Lane + PS",
+     "page": 2
+    },
+    {
+     "from_m": 20000,
+     "to_m": 21000,
+     "district": "Demopur/Exampleland",
+     "lanes": "Two-Lane (Built-up)",
+     "page": 2
+    },
+    {
+     "from_m": 21000,
+     "to_m": 30000,
+     "district": "Demopur/Exampleland",
+     "lanes": "Two-Lane + PS",
+     "page": 2
+    },
+    {
+     "from_m": 30000,
+     "to_m": 34500,
+     "district": "Testnagar/Exampleland",
+     "lanes": "Two-Lane + PS",
+     "page": 2
+    },
+    {
+     "from_m": 34500,
+     "to_m": 40000,
+     "district": "Testnagar/Exampleland",
+     "lanes": "Two-Lane + PS",
+     "page": 2
+    }
+   ],
+   "junctions": [
+    {
+     "chainage_m": 11850,
+     "type": "Cross Junction",
+     "page": 2
+    },
+    {
+     "chainage_m": 17300,
+     "type": "T-Junction",
+     "page": 2
+    },
+    {
+     "chainage_m": 23500,
+     "type": "Cross Junction",
+     "page": 2
+    },
+    {
+     "chainage_m": 28640,
+     "type": "Y-Junction",
+     "page": 2
+    },
+    {
+     "chainage_m": 34900,
+     "type": "T-Junction",
+     "page": 2
+    }
+   ],
+   "existing_structures": [
+    {
+     "chainage_m": 11300,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 12180,
+     "type": "Bridge",
+     "span_text": "3 x 6.0",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 13050,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 14250,
+     "type": "Bridge",
+     "span_text": "4 x 18.0",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 15600,
+     "type": "Pipe Culvert",
+     "span_text": "1 x 0.9 dia",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 18400,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 20900,
+     "type": "Pipe Culvert",
+     "span_text": "1 x 0.9 dia",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 21640,
+     "type": "Bridge",
+     "span_text": "2 x 9.0",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 22700,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 23900,
+     "type": "Pipe Culvert",
+     "span_text": "1 x 0.9 dia",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 26150,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 28300,
+     "type": "Pipe Culvert",
+     "span_text": "1 x 0.9 dia",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 29650,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 31950,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 33410,
+     "type": "Bridge",
+     "span_text": "4 x 4.8",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 34600,
+     "type": "Pipe Culvert",
+     "span_text": "1 x 0.9 dia",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 35500,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 37150,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 38400,
+     "type": "Pipe Culvert",
+     "span_text": "1 x 0.9 dia",
+     "proposal": "Reconstruction",
+     "page": 2
+    },
+    {
+     "chainage_m": 39200,
+     "type": "Slab Culvert",
+     "span_text": "1 x 1.5",
+     "proposal": "Reconstruction",
+     "page": 2
+    }
+   ],
+   "row": [
+    {
+     "from_m": 10000,
+     "to_m": 15000,
+     "existing_row_m": 30.0,
+     "proposed_row_m": 60.0,
+     "page": 3
+    },
+    {
+     "from_m": 15000,
+     "to_m": 22000,
+     "existing_row_m": 24.0,
+     "proposed_row_m": 60.0,
+     "page": 3
+    },
+    {
+     "from_m": 22000,
+     "to_m": 24000,
+     "existing_row_m": 24.0,
+     "proposed_row_m": 60.0,
+     "page": 3
+    },
+    {
+     "from_m": 24000,
+     "to_m": 32000,
+     "existing_row_m": 30.0,
+     "proposed_row_m": 60.0,
+     "page": 3
+    },
+    {
+     "from_m": 32000,
+     "to_m": 40000,
+     "existing_row_m": 24.0,
+     "proposed_row_m": 60.0,
+     "page": 3
+    }
+   ],
+   "pages": 4
+  },
+  "02_schedule_B.pdf": {
+   "role": "SCHEDULE_B",
+   "params": {
+    "start_m": 10000,
+    "end_m": 40000,
+    "length_km": 30.0,
+    "carriageway_m": 7.0,
+    "lane_width_m": 3.5,
+    "paved_shoulder_m": 2.5,
+    "earthen_shoulder_m": 1.5,
+    "median_m": 5.0,
+    "row_m": 60.0,
+    "design_msa": 50
+   },
+   "service_roads": [
+    {
+     "from_m": 16270,
+     "to_m": 16770,
+     "lhs_m": 500,
+     "rhs_m": 500,
+     "width_m": 7.0,
+     "total_m": 1000,
+     "tcs": "TCS-4",
+     "page": 2
+    },
+    {
+     "from_m": 18810,
+     "to_m": 19310,
+     "lhs_m": 500,
+     "rhs_m": 500,
+     "width_m": 7.0,
+     "total_m": 1000,
+     "tcs": "TCS-4",
+     "page": 2
+    },
+    {
+     "from_m": 20000,
+     "to_m": 21000,
+     "lhs_m": 1000,
+     "rhs_m": 1000,
+     "width_m": 7.0,
+     "total_m": 2000,
+     "tcs": "TCS-3",
+     "page": 2
+    },
+    {
+     "from_m": 24130,
+     "to_m": 24630,
+     "lhs_m": 500,
+     "rhs_m": 500,
+     "width_m": 7.0,
+     "total_m": 1000,
+     "tcs": "TCS-4",
+     "page": 2
+    },
+    {
+     "from_m": 27650,
+     "to_m": 28150,
+     "lhs_m": 500,
+     "rhs_m": 500,
+     "width_m": 7.0,
+     "total_m": 1000,
+     "tcs": "TCS-4",
+     "page": 2
+    },
+    {
+     "from_m": 34500,
+     "to_m": 35200,
+     "lhs_m": 700,
+     "rhs_m": 700,
+     "width_m": 7.0,
+     "total_m": 1400,
+     "tcs": "TCS-3",
+     "page": 2
+    },
+    {
+     "from_m": 35990,
+     "to_m": 36490,
+     "lhs_m": 500,
+     "rhs_m": 500,
+     "width_m": 7.0,
+     "total_m": 1000,
+     "tcs": "TCS-4",
+     "page": 2
+    }
+   ],
+   "service_road_total_m": 8400,
+   "structures": [
+    {
+     "key": "BOX@11300",
+     "type": "BOX",
+     "chainage_m": 11300,
+     "chainage_text": "11+300",
+     "nspans": 1,
+     "span_m": 3.0,
+     "total_length_m": 3.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 3.0,
+     "page": 5
+    },
+    {
+     "key": "MNB@12180",
+     "type": "MNB",
+     "chainage_m": 12180,
+     "chainage_text": "12+180",
+     "nspans": 2,
+     "span_m": 10.0,
+     "total_length_m": 20.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 10,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "BOX@13050",
+     "type": "BOX",
+     "chainage_m": 13050,
+     "chainage_text": "13+050",
+     "nspans": 2,
+     "span_m": 3.0,
+     "total_length_m": 6.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 2.5,
+     "page": 5
+    },
+    {
+     "key": "MJB@14250",
+     "type": "MJB",
+     "chainage_m": 14250,
+     "chainage_text": "14+250",
+     "nspans": 3,
+     "span_m": 30.0,
+     "total_length_m": 90.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "PIPE@15600",
+     "type": "PIPE",
+     "chainage_m": 15600,
+     "chainage_text": "15+600",
+     "nspans": 1,
+     "span_m": 1.2,
+     "total_length_m": 1.2,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "VUP@16520",
+     "type": "VUP",
+     "chainage_m": 16520,
+     "chainage_text": "16+520",
+     "nspans": 1,
+     "span_m": 20.0,
+     "total_length_m": 20.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 5.5,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 2
+    },
+    {
+     "key": "BOX@18400",
+     "type": "BOX",
+     "chainage_m": 18400,
+     "chainage_text": "18+400",
+     "nspans": 1,
+     "span_m": 2.0,
+     "total_length_m": 2.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 2.0,
+     "page": 5
+    },
+    {
+     "key": "LVUP@19060",
+     "type": "LVUP",
+     "chainage_m": 19060,
+     "chainage_text": "19+060",
+     "nspans": 1,
+     "span_m": 12.0,
+     "total_length_m": 12.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 4.0,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 2
+    },
+    {
+     "key": "PIPE@20900",
+     "type": "PIPE",
+     "chainage_m": 20900,
+     "chainage_text": "20+900",
+     "nspans": 1,
+     "span_m": 1.2,
+     "total_length_m": 1.2,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "MNB@21640",
+     "type": "MNB",
+     "chainage_m": 21640,
+     "chainage_text": "21+640",
+     "nspans": 1,
+     "span_m": 15.0,
+     "total_length_m": 15.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "BOX@22700",
+     "type": "BOX",
+     "chainage_m": 22700,
+     "chainage_text": "22+700",
+     "nspans": 1,
+     "span_m": 4.0,
+     "total_length_m": 4.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 3.0,
+     "page": 5
+    },
+    {
+     "key": "PIPE@23900",
+     "type": "PIPE",
+     "chainage_m": 23900,
+     "chainage_text": "23+900",
+     "nspans": 2,
+     "span_m": 1.2,
+     "total_length_m": 2.4,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "SVUP@24380",
+     "type": "SVUP",
+     "chainage_m": 24380,
+     "chainage_text": "24+380",
+     "nspans": 1,
+     "span_m": 7.0,
+     "total_length_m": 7.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 4.0,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 2
+    },
+    {
+     "key": "BOX@26150",
+     "type": "BOX",
+     "chainage_m": 26150,
+     "chainage_text": "26+150",
+     "nspans": 1,
+     "span_m": 3.0,
+     "total_length_m": 3.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 2.5,
+     "page": 5
+    },
+    {
+     "key": "VUP@27900",
+     "type": "VUP",
+     "chainage_m": 27900,
+     "chainage_text": "27+900",
+     "nspans": 1,
+     "span_m": 20.0,
+     "total_length_m": 20.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 5.5,
+     "skew_deg": 5,
+     "height_m": null,
+     "page": 2
+    },
+    {
+     "key": "PIPE@28300",
+     "type": "PIPE",
+     "chainage_m": 28300,
+     "chainage_text": "28+300",
+     "nspans": 1,
+     "span_m": 1.2,
+     "total_length_m": 1.2,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "BOX@29650",
+     "type": "BOX",
+     "chainage_m": 29650,
+     "chainage_text": "29+650",
+     "nspans": 1,
+     "span_m": 2.0,
+     "total_length_m": 2.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 2.0,
+     "page": 6
+    },
+    {
+     "key": "PUP@30820",
+     "type": "PUP",
+     "chainage_m": 30820,
+     "chainage_text": "30+820",
+     "nspans": 1,
+     "span_m": 7.0,
+     "total_length_m": 7.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 3.0,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 2
+    },
+    {
+     "key": "BOX@31950",
+     "type": "BOX",
+     "chainage_m": 31950,
+     "chainage_text": "31+950",
+     "nspans": 2,
+     "span_m": 2.0,
+     "total_length_m": 4.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 2.0,
+     "page": 6
+    },
+    {
+     "key": "MNB@33410",
+     "type": "MNB",
+     "chainage_m": 33410,
+     "chainage_text": "33+410",
+     "nspans": 3,
+     "span_m": 8.0,
+     "total_length_m": 24.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 15,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "PIPE@34600",
+     "type": "PIPE",
+     "chainage_m": 34600,
+     "chainage_text": "34+600",
+     "nspans": 1,
+     "span_m": 1.2,
+     "total_length_m": 1.2,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "BOX@35500",
+     "type": "BOX",
+     "chainage_m": 35500,
+     "chainage_text": "35+500",
+     "nspans": 1,
+     "span_m": 3.0,
+     "total_length_m": 3.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 3.0,
+     "page": 6
+    },
+    {
+     "key": "LVUP@36240",
+     "type": "LVUP",
+     "chainage_m": 36240,
+     "chainage_text": "36+240",
+     "nspans": 1,
+     "span_m": 12.0,
+     "total_length_m": 12.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 4.0,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 2
+    },
+    {
+     "key": "BOX@37150",
+     "type": "BOX",
+     "chainage_m": 37150,
+     "chainage_text": "37+150",
+     "nspans": 1,
+     "span_m": 2.0,
+     "total_length_m": 2.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 2.0,
+     "page": 6
+    },
+    {
+     "key": "PIPE@38400",
+     "type": "PIPE",
+     "chainage_m": 38400,
+     "chainage_text": "38+400",
+     "nspans": 2,
+     "span_m": 1.2,
+     "total_length_m": 2.4,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 6
+    },
+    {
+     "key": "BOX@39200",
+     "type": "BOX",
+     "chainage_m": 39200,
+     "chainage_text": "39+200",
+     "nspans": 1,
+     "span_m": 2.0,
+     "total_length_m": 2.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": 2.0,
+     "page": 6
+    }
+   ],
+   "tcs_rows": [
+    {
+     "from_m": 10000,
+     "to_m": 11010,
+     "length_m": 1010,
+     "tcs": "TCS-1",
+     "page": 2
+    },
+    {
+     "from_m": 11010,
+     "to_m": 12110,
+     "length_m": 1100,
+     "tcs": "TCS-2",
+     "page": 2
+    },
+    {
+     "from_m": 12110,
+     "to_m": 13850,
+     "length_m": 1740,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 13850,
+     "to_m": 14650,
+     "length_m": 800,
+     "tcs": "TCS-2",
+     "page": 3
+    },
+    {
+     "from_m": 14650,
+     "to_m": 16270,
+     "length_m": 1620,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 16270,
+     "to_m": 16770,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 3
+    },
+    {
+     "from_m": 16770,
+     "to_m": 17830,
+     "length_m": 1060,
+     "tcs": "TCS-2",
+     "page": 3
+    },
+    {
+     "from_m": 17830,
+     "to_m": 18810,
+     "length_m": 980,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 18810,
+     "to_m": 19310,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 3
+    },
+    {
+     "from_m": 19310,
+     "to_m": 20000,
+     "length_m": 690,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 20000,
+     "to_m": 21000,
+     "length_m": 1000,
+     "tcs": "TCS-3",
+     "page": 3
+    },
+    {
+     "from_m": 21000,
+     "to_m": 21670,
+     "length_m": 670,
+     "tcs": "TCS-2",
+     "page": 3
+    },
+    {
+     "from_m": 21670,
+     "to_m": 24130,
+     "length_m": 2460,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 24130,
+     "to_m": 24630,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 3
+    },
+    {
+     "from_m": 24630,
+     "to_m": 27650,
+     "length_m": 3020,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 27650,
+     "to_m": 28150,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 3
+    },
+    {
+     "from_m": 28150,
+     "to_m": 30350,
+     "length_m": 2200,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 30350,
+     "to_m": 31020,
+     "length_m": 670,
+     "tcs": "TCS-2",
+     "page": 3
+    },
+    {
+     "from_m": 31020,
+     "to_m": 33210,
+     "length_m": 2190,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 33210,
+     "to_m": 33610,
+     "length_m": 400,
+     "tcs": "TCS-2",
+     "page": 3
+    },
+    {
+     "from_m": 33610,
+     "to_m": 34500,
+     "length_m": 890,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 34500,
+     "to_m": 35200,
+     "length_m": 700,
+     "tcs": "TCS-3",
+     "page": 3
+    },
+    {
+     "from_m": 35200,
+     "to_m": 35990,
+     "length_m": 790,
+     "tcs": "TCS-1",
+     "page": 3
+    },
+    {
+     "from_m": 35990,
+     "to_m": 36490,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 3
+    },
+    {
+     "from_m": 36490,
+     "to_m": 37890,
+     "length_m": 1400,
+     "tcs": "TCS-2",
+     "page": 3
+    },
+    {
+     "from_m": 37890,
+     "to_m": 40000,
+     "length_m": 2110,
+     "tcs": "TCS-1",
+     "page": 3
+    }
+   ],
+   "junctions": [
+    {
+     "chainage_m": 11850,
+     "type": "Cross Junction",
+     "page": 3
+    },
+    {
+     "chainage_m": 17300,
+     "type": "T-Junction",
+     "page": 4
+    },
+    {
+     "chainage_m": 23500,
+     "type": "Cross Junction",
+     "page": 4
+    },
+    {
+     "chainage_m": 28640,
+     "type": "Y-Junction",
+     "page": 4
+    },
+    {
+     "chainage_m": 34900,
+     "type": "T-Junction",
+     "page": 4
+    }
+   ],
+   "crust_mm": {
+    "Bituminous Concrete (BC)": 40,
+    "Dense Bituminous Macadam (DBM)": 100,
+    "Wet Mix Macadam (WMM)": 250,
+    "Granular Sub-Base (GSB)": 200,
+    "Subgrade": 500
+   },
+   "continued_table": {
+    "title": "7.2 New Box Culverts",
+    "pages": [
+     5,
+     6
+    ],
+    "rows": 10
+   },
+   "pages": 6
+  },
+  "03_schedule_C.pdf": {
+   "role": "SCHEDULE_C",
+   "bus_bays": [
+    {
+     "chainage_m": 12900,
+     "side": "LHS",
+     "page": 1
+    },
+    {
+     "chainage_m": 25300,
+     "side": "RHS",
+     "page": 1
+    }
+   ],
+   "truck_laybyes": [
+    {
+     "chainage_m": 31400,
+     "side": "LHS",
+     "page": 1
+    }
+   ],
+   "toll_plazas": [
+    {
+     "chainage_m": 30200,
+     "lanes": 8,
+     "page": 1
+    }
+   ],
+   "lighting": [
+    {
+     "from_m": 20000,
+     "to_m": 21000,
+     "page": 1
+    },
+    {
+     "from_m": 34500,
+     "to_m": 35200,
+     "page": 1
+    }
+   ],
+   "pages": 1
+  },
+  "04_schedule_D.pdf": {
+   "role": "SCHEDULE_D",
+   "params": {
+    "design_speed_kmph": 100,
+    "terrain": "plain/rolling",
+    "lanes": 4,
+    "lane_width_m": 3.5,
+    "paved_shoulder_m": 2.5,
+    "earthen_shoulder_m": 1.5,
+    "median_m": 5.0,
+    "row_m": 60.0,
+    "max_superelevation_pct": 7.0,
+    "ruling_gradient_pct": 2.5,
+    "design_msa": 50,
+    "design_period_years": 20,
+    "page": 1
+   },
+   "codes": [
+    {
+     "code": "IRC:SP:84-2019",
+     "page": 1
+    },
+    {
+     "code": "IRC:37-2018",
+     "page": 1
+    },
+    {
+     "code": "IRC:5-2015",
+     "page": 1
+    },
+    {
+     "code": "IRC:67-2022",
+     "page": 1
+    },
+    {
+     "code": "IRC:35-2015",
+     "page": 1
+    },
+    {
+     "code": "MoRTH Specifications for Road and Bridge Works (5th Revision)",
+     "page": 1
+    }
+   ],
+   "deviations": [
+    {
+     "clause": "2.9.4",
+     "item": "Radius of Horizontal Curve",
+     "page": 2
+    },
+    {
+     "clause": "2.6",
+     "item": "Shoulders",
+     "page": 2
+    },
+    {
+     "clause": "2.10",
+     "item": "Typical Cross Section",
+     "page": 2
+    }
+   ],
+   "table_d1": [
+    {
+     "from_m": 31100,
+     "to_m": 31420,
+     "length_m": 320,
+     "speed_kmph": 80,
+     "radius_m": 360,
+     "page": 2
+    }
+   ],
+   "pages": 2
+  },
+  "05_tcs_schedule.pdf": {
+   "role": "TCS_SCHEDULE",
+   "rows": [
+    {
+     "sr": 1,
+     "from_m": 10000,
+     "to_m": 11010,
+     "length_m": 1010,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 2,
+     "from_m": 11010,
+     "to_m": 12110,
+     "length_m": 1100,
+     "tcs": "TCS-2",
+     "page": 1
+    },
+    {
+     "sr": 3,
+     "from_m": 12110,
+     "to_m": 13850,
+     "length_m": 1740,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 4,
+     "from_m": 13850,
+     "to_m": 14650,
+     "length_m": 800,
+     "tcs": "TCS-2",
+     "page": 1
+    },
+    {
+     "sr": 5,
+     "from_m": 14650,
+     "to_m": 16270,
+     "length_m": 1620,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 6,
+     "from_m": 16270,
+     "to_m": 16770,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 1
+    },
+    {
+     "sr": 7,
+     "from_m": 16770,
+     "to_m": 17830,
+     "length_m": 1060,
+     "tcs": "TCS-2",
+     "page": 1
+    },
+    {
+     "sr": 8,
+     "from_m": 17830,
+     "to_m": 18810,
+     "length_m": 980,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 9,
+     "from_m": 18810,
+     "to_m": 19310,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 1
+    },
+    {
+     "sr": 10,
+     "from_m": 19310,
+     "to_m": 20000,
+     "length_m": 690,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 11,
+     "from_m": 20000,
+     "to_m": 21000,
+     "length_m": 1000,
+     "tcs": "TCS-3",
+     "page": 1
+    },
+    {
+     "sr": 12,
+     "from_m": 21000,
+     "to_m": 21670,
+     "length_m": 670,
+     "tcs": "TCS-2",
+     "page": 1
+    },
+    {
+     "sr": 13,
+     "from_m": 21670,
+     "to_m": 24130,
+     "length_m": 2460,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 14,
+     "from_m": 24130,
+     "to_m": 24630,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 1
+    },
+    {
+     "sr": 15,
+     "from_m": 24630,
+     "to_m": 27650,
+     "length_m": 3020,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 16,
+     "from_m": 27650,
+     "to_m": 28150,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 1
+    },
+    {
+     "sr": 17,
+     "from_m": 28150,
+     "to_m": 30350,
+     "length_m": 2200,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 18,
+     "from_m": 30350,
+     "to_m": 31020,
+     "length_m": 670,
+     "tcs": "TCS-2",
+     "page": 1
+    },
+    {
+     "sr": 19,
+     "from_m": 31020,
+     "to_m": 33210,
+     "length_m": 2190,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 20,
+     "from_m": 33210,
+     "to_m": 33610,
+     "length_m": 400,
+     "tcs": "TCS-2",
+     "page": 1
+    },
+    {
+     "sr": 21,
+     "from_m": 33610,
+     "to_m": 34500,
+     "length_m": 890,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 22,
+     "from_m": 34500,
+     "to_m": 35200,
+     "length_m": 700,
+     "tcs": "TCS-3",
+     "page": 1
+    },
+    {
+     "sr": 23,
+     "from_m": 35200,
+     "to_m": 35990,
+     "length_m": 790,
+     "tcs": "TCS-1",
+     "page": 1
+    },
+    {
+     "sr": 24,
+     "from_m": 35990,
+     "to_m": 36490,
+     "length_m": 500,
+     "tcs": "TCS-4",
+     "page": 1
+    },
+    {
+     "sr": 25,
+     "from_m": 36490,
+     "to_m": 37890,
+     "length_m": 1400,
+     "tcs": "TCS-2",
+     "page": 1
+    },
+    {
+     "sr": 26,
+     "from_m": 37890,
+     "to_m": 40000,
+     "length_m": 2110,
+     "tcs": "TCS-1",
+     "page": 1
+    }
+   ],
+   "summary": {
+    "TCS-1": 19700,
+    "TCS-2": 6100,
+    "TCS-3": 1700,
+    "TCS-4": 2500
+   },
+   "summary_total_m": 30000,
+   "types": {
+    "TCS-1": {
+     "desc": "Four-Lane Divided Carriageway with Raised Median, Embankment up to 3.0 m",
+     "carriageway": 7.0,
+     "paved_shoulder": 2.5,
+     "earthen_shoulder": 1.5,
+     "median": 5.0,
+     "service_road": 0.0,
+     "row": 60.0
+    },
+    "TCS-2": {
+     "desc": "Four-Lane Divided Carriageway with Raised Median, Embankment above 3.0 m",
+     "carriageway": 7.0,
+     "paved_shoulder": 2.5,
+     "earthen_shoulder": 1.5,
+     "median": 5.0,
+     "service_road": 0.0,
+     "row": 60.0
+    },
+    "TCS-3": {
+     "desc": "Four-Lane Built-up Section with 7.0 m Service Roads on Both Sides",
+     "carriageway": 7.0,
+     "paved_shoulder": 2.5,
+     "earthen_shoulder": 0.0,
+     "median": 5.0,
+     "service_road": 7.0,
+     "row": 60.0
+    },
+    "TCS-4": {
+     "desc": "Approach to Grade Separated Structure with RS Wall and 7.0 m Slip Roads on Both Sides",
+     "carriageway": 7.0,
+     "paved_shoulder": 2.5,
+     "earthen_shoulder": 0.0,
+     "median": 5.0,
+     "service_road": 7.0,
+     "row": 60.0
+    }
+   },
+   "pages": 2
+  },
+  "06_tcs_drawings.pdf": {
+   "role": "TCS_DRAWINGS",
+   "types": {
+    "TCS-1": {
+     "carriageway": 7.0,
+     "paved_shoulder": 2.5,
+     "earthen_shoulder": 1.5,
+     "median": 5.0,
+     "service_road": 0.0,
+     "row": 60.0,
+     "page": 2
+    },
+    "TCS-2": {
+     "carriageway": 7.0,
+     "paved_shoulder": 2.5,
+     "earthen_shoulder": 1.5,
+     "median": 5.0,
+     "service_road": 0.0,
+     "row": 60.0,
+     "page": 3
+    },
+    "TCS-3": {
+     "carriageway": 7.0,
+     "paved_shoulder": 2.5,
+     "earthen_shoulder": 0.0,
+     "median": 5.0,
+     "service_road": 7.0,
+     "row": 60.0,
+     "page": 4
+    },
+    "TCS-4": {
+     "carriageway": 7.0,
+     "paved_shoulder": 2.5,
+     "earthen_shoulder": 0.0,
+     "median": 5.0,
+     "service_road": 7.0,
+     "row": 60.0,
+     "page": 5
+    }
+   },
+   "revision": "R2",
+   "date": "01-12-2026",
+   "crust_mm": {
+    "Bituminous Concrete (BC)": 40,
+    "Dense Bituminous Macadam (DBM)": 100,
+    "Wet Mix Macadam (WMM)": 250,
+    "Granular Sub-Base (GSB)": 200,
+    "Subgrade": 500
+   },
+   "pages": 5
+  },
+  "07_plan_profile.pdf": {
+   "role": "PLAN_PROFILE",
+   "sheets": [
+    {
+     "page": 1,
+     "from_m": 10000,
+     "to_m": 15000
+    },
+    {
+     "page": 2,
+     "from_m": 15000,
+     "to_m": 20000
+    },
+    {
+     "page": 3,
+     "from_m": 20000,
+     "to_m": 25000
+    },
+    {
+     "page": 4,
+     "from_m": 25000,
+     "to_m": 30000
+    },
+    {
+     "page": 5,
+     "from_m": 30000,
+     "to_m": 35000
+    },
+    {
+     "page": 6,
+     "from_m": 35000,
+     "to_m": 40000
+    }
+   ],
+   "callouts": [
+    {
+     "page": 1,
+     "type": "BOX",
+     "chainage_m": 11300,
+     "nspans": 1,
+     "span_m": 3.0
+    },
+    {
+     "page": 1,
+     "type": "MNB",
+     "chainage_m": 12180,
+     "nspans": 2,
+     "span_m": 10.0
+    },
+    {
+     "page": 1,
+     "type": "BOX",
+     "chainage_m": 13050,
+     "nspans": 2,
+     "span_m": 3.0
+    },
+    {
+     "page": 1,
+     "type": "MJB",
+     "chainage_m": 14250,
+     "nspans": 3,
+     "span_m": 30.0
+    },
+    {
+     "page": 1,
+     "type": "JUNCTION",
+     "chainage_m": 11850,
+     "junction_type": "Cross Junction"
+    },
+    {
+     "page": 2,
+     "type": "PIPE",
+     "chainage_m": 15600,
+     "nspans": 1,
+     "span_m": 1.2
+    },
+    {
+     "page": 2,
+     "type": "VUP",
+     "chainage_m": 16520,
+     "nspans": 1,
+     "span_m": 20.0
+    },
+    {
+     "page": 2,
+     "type": "BOX",
+     "chainage_m": 18400,
+     "nspans": 1,
+     "span_m": 2.0
+    },
+    {
+     "page": 2,
+     "type": "LVUP",
+     "chainage_m": 19060,
+     "nspans": 1,
+     "span_m": 12.0
+    },
+    {
+     "page": 2,
+     "type": "JUNCTION",
+     "chainage_m": 17300,
+     "junction_type": "T-Junction"
+    },
+    {
+     "page": 3,
+     "type": "PIPE",
+     "chainage_m": 20900,
+     "nspans": 1,
+     "span_m": 1.2
+    },
+    {
+     "page": 3,
+     "type": "MNB",
+     "chainage_m": 21640,
+     "nspans": 1,
+     "span_m": 15.0
+    },
+    {
+     "page": 3,
+     "type": "BOX",
+     "chainage_m": 22700,
+     "nspans": 1,
+     "span_m": 4.0
+    },
+    {
+     "page": 3,
+     "type": "PIPE",
+     "chainage_m": 23900,
+     "nspans": 2,
+     "span_m": 1.2
+    },
+    {
+     "page": 3,
+     "type": "SVUP",
+     "chainage_m": 24380,
+     "nspans": 1,
+     "span_m": 7.0
+    },
+    {
+     "page": 3,
+     "type": "JUNCTION",
+     "chainage_m": 23500,
+     "junction_type": "Cross Junction"
+    },
+    {
+     "page": 4,
+     "type": "BOX",
+     "chainage_m": 26150,
+     "nspans": 1,
+     "span_m": 3.0
+    },
+    {
+     "page": 4,
+     "type": "VUP",
+     "chainage_m": 27900,
+     "nspans": 1,
+     "span_m": 20.0
+    },
+    {
+     "page": 4,
+     "type": "PIPE",
+     "chainage_m": 28300,
+     "nspans": 1,
+     "span_m": 1.2
+    },
+    {
+     "page": 4,
+     "type": "BOX",
+     "chainage_m": 29650,
+     "nspans": 1,
+     "span_m": 2.0
+    },
+    {
+     "page": 4,
+     "type": "JUNCTION",
+     "chainage_m": 28640,
+     "junction_type": "Y-Junction"
+    },
+    {
+     "page": 5,
+     "type": "PUP",
+     "chainage_m": 30820,
+     "nspans": 1,
+     "span_m": 7.0
+    },
+    {
+     "page": 5,
+     "type": "BOX",
+     "chainage_m": 31950,
+     "nspans": 2,
+     "span_m": 2.0
+    },
+    {
+     "page": 5,
+     "type": "MNB",
+     "chainage_m": 33410,
+     "nspans": 3,
+     "span_m": 8.0
+    },
+    {
+     "page": 5,
+     "type": "PIPE",
+     "chainage_m": 34600,
+     "nspans": 1,
+     "span_m": 1.2
+    },
+    {
+     "page": 5,
+     "type": "JUNCTION",
+     "chainage_m": 34900,
+     "junction_type": "T-Junction"
+    },
+    {
+     "page": 6,
+     "type": "BOX",
+     "chainage_m": 35500,
+     "nspans": 1,
+     "span_m": 3.0
+    },
+    {
+     "page": 6,
+     "type": "LVUP",
+     "chainage_m": 36240,
+     "nspans": 1,
+     "span_m": 12.0
+    },
+    {
+     "page": 6,
+     "type": "BOX",
+     "chainage_m": 37150,
+     "nspans": 1,
+     "span_m": 2.0
+    },
+    {
+     "page": 6,
+     "type": "PIPE",
+     "chainage_m": 38400,
+     "nspans": 2,
+     "span_m": 1.2
+    },
+    {
+     "page": 6,
+     "type": "BOX",
+     "chainage_m": 39200,
+     "nspans": 1,
+     "span_m": 2.0
+    }
+   ],
+   "curve_boxes": [
+    {
+     "page": 1,
+     "hip_m": 10950.79,
+     "start_m": 10800,
+     "radius_m": 1200,
+     "length_m": 300,
+     "Ls_m": 30,
+     "speed_kmph": 100,
+     "e_pct": 3.7
+    },
+    {
+     "page": 1,
+     "hip_m": 12731.16,
+     "start_m": 12600,
+     "radius_m": 800,
+     "length_m": 260,
+     "Ls_m": 35,
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "page": 1,
+     "hip_m": 14075.45,
+     "start_m": 13900,
+     "radius_m": 2000,
+     "length_m": 350,
+     "Ls_m": 30,
+     "speed_kmph": 100,
+     "e_pct": 2.5
+    },
+    {
+     "page": 2,
+     "hip_m": 15942.6,
+     "start_m": 15800,
+     "radius_m": 600,
+     "length_m": 280,
+     "Ls_m": 45,
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "page": 2,
+     "hip_m": 18050.5,
+     "start_m": 17900,
+     "radius_m": 1500,
+     "length_m": 300,
+     "Ls_m": 30,
+     "speed_kmph": 100,
+     "e_pct": 3.0
+    },
+    {
+     "page": 3,
+     "hip_m": 20920.72,
+     "start_m": 20800,
+     "radius_m": 900,
+     "length_m": 240,
+     "Ls_m": 30,
+     "speed_kmph": 100,
+     "e_pct": 4.9
+    },
+    {
+     "page": 3,
+     "hip_m": 23412.24,
+     "start_m": 23300,
+     "radius_m": 450,
+     "length_m": 220,
+     "Ls_m": 60,
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "page": 4,
+     "hip_m": 25751.14,
+     "start_m": 25600,
+     "radius_m": 1000,
+     "length_m": 300,
+     "Ls_m": 30,
+     "speed_kmph": 100,
+     "e_pct": 4.4
+    },
+    {
+     "page": 4,
+     "hip_m": 28931.52,
+     "start_m": 28800,
+     "radius_m": 700,
+     "length_m": 260,
+     "Ls_m": 40,
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "page": 5,
+     "hip_m": 31271.44,
+     "start_m": 31100,
+     "radius_m": 360,
+     "length_m": 320,
+     "Ls_m": 50,
+     "speed_kmph": 80,
+     "e_pct": 7.0
+    },
+    {
+     "page": 5,
+     "hip_m": 34025.2,
+     "start_m": 33900,
+     "radius_m": 1800,
+     "length_m": 250,
+     "Ls_m": 30,
+     "speed_kmph": 100,
+     "e_pct": 2.5
+    },
+    {
+     "page": 6,
+     "hip_m": 36952.72,
+     "start_m": 36800,
+     "radius_m": 650,
+     "length_m": 300,
+     "Ls_m": 45,
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "page": 6,
+     "hip_m": 38840.76,
+     "start_m": 38700,
+     "radius_m": 1100,
+     "length_m": 280,
+     "Ls_m": 30,
+     "speed_kmph": 100,
+     "e_pct": 4.0
+    }
+   ],
+   "grades": [
+    {
+     "page": 1,
+     "from_m": 10000,
+     "to_m": 12000,
+     "grade_pct": 0.8
+    },
+    {
+     "page": 1,
+     "from_m": 12000,
+     "to_m": 14000,
+     "grade_pct": -0.6
+    },
+    {
+     "page": 1,
+     "from_m": 14000,
+     "to_m": 16000,
+     "grade_pct": 1.2
+    },
+    {
+     "page": 2,
+     "from_m": 14000,
+     "to_m": 16000,
+     "grade_pct": 1.2
+    },
+    {
+     "page": 2,
+     "from_m": 16000,
+     "to_m": 18000,
+     "grade_pct": -1.0
+    },
+    {
+     "page": 2,
+     "from_m": 18000,
+     "to_m": 20000,
+     "grade_pct": 0.5
+    },
+    {
+     "page": 3,
+     "from_m": 20000,
+     "to_m": 22000,
+     "grade_pct": -0.4
+    },
+    {
+     "page": 3,
+     "from_m": 22000,
+     "to_m": 24000,
+     "grade_pct": 1.5
+    },
+    {
+     "page": 3,
+     "from_m": 24000,
+     "to_m": 26000,
+     "grade_pct": -1.2
+    },
+    {
+     "page": 4,
+     "from_m": 24000,
+     "to_m": 26000,
+     "grade_pct": -1.2
+    },
+    {
+     "page": 4,
+     "from_m": 26000,
+     "to_m": 28000,
+     "grade_pct": 0.9
+    },
+    {
+     "page": 4,
+     "from_m": 28000,
+     "to_m": 30000,
+     "grade_pct": -0.7
+    },
+    {
+     "page": 5,
+     "from_m": 30000,
+     "to_m": 32000,
+     "grade_pct": 0.6
+    },
+    {
+     "page": 5,
+     "from_m": 32000,
+     "to_m": 34000,
+     "grade_pct": -0.9
+    },
+    {
+     "page": 5,
+     "from_m": 34000,
+     "to_m": 36000,
+     "grade_pct": 1.1
+    },
+    {
+     "page": 6,
+     "from_m": 34000,
+     "to_m": 36000,
+     "grade_pct": 1.1
+    },
+    {
+     "page": 6,
+     "from_m": 36000,
+     "to_m": 38000,
+     "grade_pct": -0.5
+    },
+    {
+     "page": 6,
+     "from_m": 38000,
+     "to_m": 40000,
+     "grade_pct": 0.4
+    }
+   ],
+   "structure_table": [
+    {
+     "page": 1,
+     "type": "BOX",
+     "chainage_m": 11300,
+     "nspans": 1,
+     "span_m": 3.0
+    },
+    {
+     "page": 1,
+     "type": "MNB",
+     "chainage_m": 12180,
+     "nspans": 2,
+     "span_m": 10.0
+    },
+    {
+     "page": 1,
+     "type": "BOX",
+     "chainage_m": 13050,
+     "nspans": 2,
+     "span_m": 3.0
+    },
+    {
+     "page": 1,
+     "type": "MJB",
+     "chainage_m": 14250,
+     "nspans": 3,
+     "span_m": 30.0
+    },
+    {
+     "page": 2,
+     "type": "PIPE",
+     "chainage_m": 15600,
+     "nspans": 1,
+     "span_m": 1.2
+    },
+    {
+     "page": 2,
+     "type": "VUP",
+     "chainage_m": 16520,
+     "nspans": 1,
+     "span_m": 20.0
+    },
+    {
+     "page": 2,
+     "type": "BOX",
+     "chainage_m": 18400,
+     "nspans": 1,
+     "span_m": 2.0
+    },
+    {
+     "page": 2,
+     "type": "LVUP",
+     "chainage_m": 19060,
+     "nspans": 1,
+     "span_m": 12.0
+    },
+    {
+     "page": 3,
+     "type": "PIPE",
+     "chainage_m": 20900,
+     "nspans": 1,
+     "span_m": 1.2
+    },
+    {
+     "page": 3,
+     "type": "MNB",
+     "chainage_m": 21640,
+     "nspans": 1,
+     "span_m": 15.0
+    },
+    {
+     "page": 3,
+     "type": "BOX",
+     "chainage_m": 22700,
+     "nspans": 1,
+     "span_m": 4.0
+    },
+    {
+     "page": 3,
+     "type": "PIPE",
+     "chainage_m": 23900,
+     "nspans": 2,
+     "span_m": 1.2
+    },
+    {
+     "page": 3,
+     "type": "SVUP",
+     "chainage_m": 24380,
+     "nspans": 1,
+     "span_m": 7.0
+    },
+    {
+     "page": 4,
+     "type": "BOX",
+     "chainage_m": 26150,
+     "nspans": 1,
+     "span_m": 3.0
+    },
+    {
+     "page": 4,
+     "type": "VUP",
+     "chainage_m": 27900,
+     "nspans": 1,
+     "span_m": 20.0
+    },
+    {
+     "page": 4,
+     "type": "PIPE",
+     "chainage_m": 28300,
+     "nspans": 1,
+     "span_m": 1.2
+    },
+    {
+     "page": 4,
+     "type": "BOX",
+     "chainage_m": 29650,
+     "nspans": 1,
+     "span_m": 2.0
+    },
+    {
+     "page": 5,
+     "type": "PUP",
+     "chainage_m": 30820,
+     "nspans": 1,
+     "span_m": 7.0
+    },
+    {
+     "page": 5,
+     "type": "BOX",
+     "chainage_m": 31950,
+     "nspans": 2,
+     "span_m": 2.0
+    },
+    {
+     "page": 5,
+     "type": "MNB",
+     "chainage_m": 33410,
+     "nspans": 3,
+     "span_m": 8.0
+    },
+    {
+     "page": 5,
+     "type": "PIPE",
+     "chainage_m": 34600,
+     "nspans": 1,
+     "span_m": 1.2
+    },
+    {
+     "page": 6,
+     "type": "BOX",
+     "chainage_m": 35500,
+     "nspans": 1,
+     "span_m": 3.0
+    },
+    {
+     "page": 6,
+     "type": "LVUP",
+     "chainage_m": 36240,
+     "nspans": 1,
+     "span_m": 12.0
+    },
+    {
+     "page": 6,
+     "type": "BOX",
+     "chainage_m": 37150,
+     "nspans": 1,
+     "span_m": 2.0
+    },
+    {
+     "page": 6,
+     "type": "PIPE",
+     "chainage_m": 38400,
+     "nspans": 2,
+     "span_m": 1.2
+    },
+    {
+     "page": 6,
+     "type": "BOX",
+     "chainage_m": 39200,
+     "nspans": 1,
+     "span_m": 2.0
+    }
+   ],
+   "pvis": [
+    {
+     "chainage_m": 10000,
+     "elevation_m": 250.0
+    },
+    {
+     "chainage_m": 12000,
+     "elevation_m": 266.0
+    },
+    {
+     "chainage_m": 14000,
+     "elevation_m": 254.0
+    },
+    {
+     "chainage_m": 16000,
+     "elevation_m": 278.0
+    },
+    {
+     "chainage_m": 18000,
+     "elevation_m": 258.0
+    },
+    {
+     "chainage_m": 20000,
+     "elevation_m": 268.0
+    },
+    {
+     "chainage_m": 22000,
+     "elevation_m": 260.0
+    },
+    {
+     "chainage_m": 24000,
+     "elevation_m": 290.0
+    },
+    {
+     "chainage_m": 26000,
+     "elevation_m": 266.0
+    },
+    {
+     "chainage_m": 28000,
+     "elevation_m": 284.0
+    },
+    {
+     "chainage_m": 30000,
+     "elevation_m": 270.0
+    },
+    {
+     "chainage_m": 32000,
+     "elevation_m": 282.0
+    },
+    {
+     "chainage_m": 34000,
+     "elevation_m": 264.0
+    },
+    {
+     "chainage_m": 36000,
+     "elevation_m": 286.0
+    },
+    {
+     "chainage_m": 38000,
+     "elevation_m": 276.0
+    },
+    {
+     "chainage_m": 40000,
+     "elevation_m": 284.0
+    }
+   ],
+   "revision": "R2",
+   "pages": 6
+  },
+  "08_gad_structures.pdf": {
+   "role": "GAD",
+   "sheets": [
+    {
+     "key": "MNB@12180",
+     "type": "MNB",
+     "chainage_m": 12180,
+     "chainage_text": "12+180",
+     "nspans": 2,
+     "span_m": 10.0,
+     "total_length_m": 20.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 10,
+     "height_m": null,
+     "page": 1,
+     "carriageway_m": 11.0
+    },
+    {
+     "key": "MJB@14250",
+     "type": "MJB",
+     "chainage_m": 14250,
+     "chainage_text": "14+250",
+     "nspans": 3,
+     "span_m": 30.0,
+     "total_length_m": 90.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 2,
+     "carriageway_m": 11.0
+    },
+    {
+     "key": "VUP@16520",
+     "type": "VUP",
+     "chainage_m": 16520,
+     "chainage_text": "16+520",
+     "nspans": 1,
+     "span_m": 20.0,
+     "total_length_m": 20.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 5.5,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 3,
+     "carriageway_m": 11.0
+    },
+    {
+     "key": "LVUP@19060",
+     "type": "LVUP",
+     "chainage_m": 19060,
+     "chainage_text": "19+060",
+     "nspans": 1,
+     "span_m": 12.0,
+     "total_length_m": 12.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 4.0,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 4,
+     "carriageway_m": 11.0
+    },
+    {
+     "key": "MNB@21640",
+     "type": "MNB",
+     "chainage_m": 21640,
+     "chainage_text": "21+640",
+     "nspans": 1,
+     "span_m": 15.0,
+     "total_length_m": 15.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 5,
+     "carriageway_m": 11.0
+    },
+    {
+     "key": "SVUP@24380",
+     "type": "SVUP",
+     "chainage_m": 24380,
+     "chainage_text": "24+380",
+     "nspans": 1,
+     "span_m": 7.0,
+     "total_length_m": 7.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 4.0,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 6,
+     "carriageway_m": 11.0
+    },
+    {
+     "key": "VUP@27900",
+     "type": "VUP",
+     "chainage_m": 27900,
+     "chainage_text": "27+900",
+     "nspans": 1,
+     "span_m": 20.0,
+     "total_length_m": 20.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 5.5,
+     "skew_deg": 5,
+     "height_m": null,
+     "page": 7,
+     "carriageway_m": 11.0
+    },
+    {
+     "key": "PUP@30820",
+     "type": "PUP",
+     "chainage_m": 30820,
+     "chainage_text": "30+820",
+     "nspans": 1,
+     "span_m": 7.0,
+     "total_length_m": 7.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 3.0,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 8,
+     "carriageway_m": 11.0
+    },
+    {
+     "key": "MNB@33410",
+     "type": "MNB",
+     "chainage_m": 33410,
+     "chainage_text": "33+410",
+     "nspans": 3,
+     "span_m": 8.0,
+     "total_length_m": 24.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": null,
+     "skew_deg": 15,
+     "height_m": null,
+     "page": 9,
+     "carriageway_m": 11.0
+    },
+    {
+     "key": "LVUP@36240",
+     "type": "LVUP",
+     "chainage_m": 36240,
+     "chainage_text": "36+240",
+     "nspans": 1,
+     "span_m": 12.0,
+     "total_length_m": 12.0,
+     "width_m": 24.5,
+     "vertical_clearance_m": 4.0,
+     "skew_deg": 0,
+     "height_m": null,
+     "page": 10,
+     "carriageway_m": 11.0
+    }
+   ],
+   "pages": 10
+  },
+  "11_cost_estimate.xlsx": {
+   "role": "COST_ESTIMATE",
+   "sheets": [
+    "RECAP",
+    "Mes-MCW",
+    "Abs-MCW",
+    "Abs-SR",
+    "Bridge",
+    "Grade Separator",
+    "Culvert",
+    "Abs-Junction",
+    "Abs-Bus Bay",
+    "Abs-Toll"
+   ],
+   "hidden_sheets": [
+    "Mes-MCW"
+   ],
+   "formula_cells": [
+    "Abs-Bus Bay!G5",
+    "Abs-Bus Bay!G6",
+    "Abs-Bus Bay!G7",
+    "Abs-Junction!G5",
+    "Abs-Junction!G6",
+    "Abs-MCW!B10",
+    "Abs-MCW!B11",
+    "Abs-MCW!B12",
+    "Abs-MCW!B13",
+    "Abs-MCW!B5",
+    "Abs-MCW!B6",
+    "Abs-MCW!B7",
+    "Abs-MCW!B8",
+    "Abs-MCW!B9",
+    "Abs-MCW!G10",
+    "Abs-MCW!G11",
+    "Abs-MCW!G12",
+    "Abs-MCW!G13",
+    "Abs-MCW!G14",
+    "Abs-MCW!G5",
+    "Abs-MCW!G6",
+    "Abs-MCW!G7",
+    "Abs-MCW!G8",
+    "Abs-MCW!G9",
+    "Abs-SR!B5",
+    "Abs-SR!B6",
+    "Abs-SR!G5",
+    "Abs-SR!G6",
+    "Abs-SR!G7",
+    "Abs-Toll!G5",
+    "Abs-Toll!G6",
+    "Bridge!J4",
+    "Bridge!J5",
+    "Bridge!J6",
+    "Bridge!J7",
+    "Bridge!K4",
+    "Bridge!K5",
+    "Bridge!K6",
+    "Bridge!K7",
+    "Bridge!K8",
+    "Culvert!I10",
+    "Culvert!I11",
+    "Culvert!I12",
+    "Culvert!I13",
+    "Culvert!I14",
+    "Culvert!I15",
+    "Culvert!I16",
+    "Culvert!I17",
+    "Culvert!I18",
+    "Culvert!I19",
+    "Culvert!I20",
+    "Culvert!I4",
+    "Culvert!I5",
+    "Culvert!I6",
+    "Culvert!I7",
+    "Culvert!I8",
+    "Culvert!I9",
+    "Grade Separator!J4",
+    "Grade Separator!J5",
+    "Grade Separator!J6",
+    "Grade Separator!J7",
+    "Grade Separator!J8",
+    "Grade Separator!J9",
+    "Grade Separator!K10",
+    "Grade Separator!K4",
+    "Grade Separator!K5",
+    "Grade Separator!K6",
+    "Grade Separator!K7",
+    "Grade Separator!K8",
+    "Grade Separator!K9",
+    "Mes-MCW!G10",
+    "Mes-MCW!G11",
+    "Mes-MCW!G12",
+    "Mes-MCW!G4",
+    "Mes-MCW!G5",
+    "Mes-MCW!G6",
+    "Mes-MCW!G7",
+    "Mes-MCW!G8",
+    "Mes-MCW!G9",
+    "RECAP!C10",
+    "RECAP!C11",
+    "RECAP!C12",
+    "RECAP!C13",
+    "RECAP!C14",
+    "RECAP!C15",
+    "RECAP!C16",
+    "RECAP!C6",
+    "RECAP!C7",
+    "RECAP!C8",
+    "RECAP!C9",
+    "RECAP!D10",
+    "RECAP!D11",
+    "RECAP!D12",
+    "RECAP!D13",
+    "RECAP!D14",
+    "RECAP!D15",
+    "RECAP!D16",
+    "RECAP!D6",
+    "RECAP!D7",
+    "RECAP!D8",
+    "RECAP!D9"
+   ],
+   "overrides": [],
+   "errors": [],
+   "duplicates": [],
+   "abstracts": {
+    "Abs-MCW": {
+     "items": [
+      {
+       "row": 5,
+       "description": "Clearing and grubbing",
+       "qty": 180.0,
+       "unit": "ha",
+       "rate": 45000,
+       "amount": 8100000.0,
+       "amount_cell": "G5"
+      },
+      {
+       "row": 6,
+       "description": "Construction of embankment",
+       "qty": 1170000.0,
+       "unit": "cum",
+       "rate": 320,
+       "amount": 374400000.0,
+       "amount_cell": "G6"
+      },
+      {
+       "row": 7,
+       "description": "Construction of subgrade",
+       "qty": 360000.0,
+       "unit": "cum",
+       "rate": 450,
+       "amount": 162000000.0,
+       "amount_cell": "G7"
+      },
+      {
+       "row": 8,
+       "description": "Granular Sub-Base (GSB)",
+       "qty": 120000.0,
+       "unit": "cum",
+       "rate": 2100,
+       "amount": 252000000.0,
+       "amount_cell": "G8"
+      },
+      {
+       "row": 9,
+       "description": "Wet Mix Macadam (WMM)",
+       "qty": 142500.0,
+       "unit": "cum",
+       "rate": 2300,
+       "amount": 327750000.0,
+       "amount_cell": "G9"
+      },
+      {
+       "row": 10,
+       "description": "Dense Bituminous Macadam (DBM)",
+       "qty": 57000.0,
+       "unit": "cum",
+       "rate": 9800,
+       "amount": 558600000.0,
+       "amount_cell": "G10"
+      },
+      {
+       "row": 11,
+       "description": "Bituminous Concrete (BC) 40 mm",
+       "qty": 22800.0,
+       "unit": "cum",
+       "rate": 12500,
+       "amount": 285000000.0,
+       "amount_cell": "G11"
+      },
+      {
+       "row": 12,
+       "description": "Tack coat (two coats)",
+       "qty": 1140000.0,
+       "unit": "sqm",
+       "rate": 22,
+       "amount": 25080000.0,
+       "amount_cell": "G12"
+      },
+      {
+       "row": 13,
+       "description": "Road marking with hot thermoplastic paint",
+       "qty": 18000.0,
+       "unit": "sqm",
+       "rate": 650,
+       "amount": 11700000.0,
+       "amount_cell": "G13"
+      }
+     ],
+     "total_cell": "G14",
+     "total": 2004630000.0
+    },
+    "Abs-SR": {
+     "items": [
+      {
+       "row": 5,
+       "description": "Service road flexible pavement (7.0 m)",
+       "qty": 58800,
+       "unit": "sqm",
+       "rate": 1450,
+       "amount": 85260000,
+       "amount_cell": "G5"
+      },
+      {
+       "row": 6,
+       "description": "Covered drain along service road",
+       "qty": 8400,
+       "unit": "m",
+       "rate": 3200,
+       "amount": 26880000,
+       "amount_cell": "G6"
+      }
+     ],
+     "total_cell": "G7",
+     "total": 112140000.0
+    },
+    "Abs-Junction": {
+     "items": [
+      {
+       "row": 5,
+       "description": "Improvement of at-grade junction",
+       "qty": 5,
+       "unit": "Nos",
+       "rate": 2500000,
+       "amount": 12500000,
+       "amount_cell": "G5"
+      }
+     ],
+     "total_cell": "G6",
+     "total": 12500000.0
+    },
+    "Abs-Bus Bay": {
+     "items": [
+      {
+       "row": 5,
+       "description": "Bus bay with passenger shelter",
+       "qty": 2,
+       "unit": "Nos",
+       "rate": 1800000,
+       "amount": 3600000,
+       "amount_cell": "G5"
+      },
+      {
+       "row": 6,
+       "description": "Truck lay-bye",
+       "qty": 1,
+       "unit": "Nos",
+       "rate": 6500000,
+       "amount": 6500000,
+       "amount_cell": "G6"
+      }
+     ],
+     "total_cell": "G7",
+     "total": 10100000.0
+    },
+    "Abs-Toll": {
+     "items": [
+      {
+       "row": 5,
+       "description": "Toll plaza (8 lanes) complete",
+       "qty": 1,
+       "unit": "LS",
+       "rate": 250000000,
+       "amount": 250000000,
+       "amount_cell": "G5"
+      }
+     ],
+     "total_cell": "G6",
+     "total": 250000000.0
+    }
+   },
+   "service_road_length_m": 8400,
+   "structure_sheets": {
+    "Bridge": {
+     "rows": [
+      {
+       "row": 4,
+       "chainage_m": 12180,
+       "type": "MNB",
+       "nspans": 2,
+       "span_m": 10.0,
+       "width_m": 24.5,
+       "amount": 34300000.0
+      },
+      {
+       "row": 5,
+       "chainage_m": 14250,
+       "type": "MJB",
+       "nspans": 3,
+       "span_m": 30.0,
+       "width_m": 24.5,
+       "amount": 198450000.0
+      },
+      {
+       "row": 6,
+       "chainage_m": 21640,
+       "type": "MNB",
+       "nspans": 1,
+       "span_m": 15.0,
+       "width_m": 24.5,
+       "amount": 25725000.0
+      },
+      {
+       "row": 7,
+       "chainage_m": 33410,
+       "type": "MNB",
+       "nspans": 3,
+       "span_m": 8.0,
+       "width_m": 24.5,
+       "amount": 41160000.0
+      }
+     ],
+     "total_cell": "K8",
+     "total": 299635000.0
+    },
+    "Grade Separator": {
+     "rows": [
+      {
+       "row": 4,
+       "chainage_m": 16520,
+       "type": "VUP",
+       "nspans": 1,
+       "span_m": 20.0,
+       "width_m": 24.5,
+       "amount": 41650000.0
+      },
+      {
+       "row": 5,
+       "chainage_m": 19060,
+       "type": "LVUP",
+       "nspans": 1,
+       "span_m": 12.0,
+       "width_m": 24.5,
+       "amount": 24990000.0
+      },
+      {
+       "row": 6,
+       "chainage_m": 24380,
+       "type": "SVUP",
+       "nspans": 1,
+       "span_m": 7.0,
+       "width_m": 24.5,
+       "amount": 14577500.0
+      },
+      {
+       "row": 7,
+       "chainage_m": 27900,
+       "type": "VUP",
+       "nspans": 1,
+       "span_m": 20.0,
+       "width_m": 24.5,
+       "amount": 41650000.0
+      },
+      {
+       "row": 8,
+       "chainage_m": 30820,
+       "type": "PUP",
+       "nspans": 1,
+       "span_m": 7.0,
+       "width_m": 24.5,
+       "amount": 14577500.0
+      },
+      {
+       "row": 9,
+       "chainage_m": 36240,
+       "type": "LVUP",
+       "nspans": 1,
+       "span_m": 12.0,
+       "width_m": 24.5,
+       "amount": 24990000.0
+      }
+     ],
+     "total_cell": "K10",
+     "total": 162435000.0
+    },
+    "Culvert": {
+     "rows": [
+      {
+       "row": 4,
+       "chainage_m": 11300,
+       "type": "BOX",
+       "nspans": 1,
+       "span_m": 3.0,
+       "amount": 4410000.0
+      },
+      {
+       "row": 5,
+       "chainage_m": 13050,
+       "type": "BOX",
+       "nspans": 2,
+       "span_m": 3.0,
+       "amount": 8820000.0
+      },
+      {
+       "row": 6,
+       "chainage_m": 15600,
+       "type": "PIPE",
+       "nspans": 1,
+       "span_m": 1.2,
+       "amount": 882000.0
+      },
+      {
+       "row": 7,
+       "chainage_m": 18400,
+       "type": "BOX",
+       "nspans": 1,
+       "span_m": 2.0,
+       "amount": 2940000.0
+      },
+      {
+       "row": 8,
+       "chainage_m": 20900,
+       "type": "PIPE",
+       "nspans": 1,
+       "span_m": 1.2,
+       "amount": 882000.0
+      },
+      {
+       "row": 9,
+       "chainage_m": 22700,
+       "type": "BOX",
+       "nspans": 1,
+       "span_m": 4.0,
+       "amount": 5880000.0
+      },
+      {
+       "row": 10,
+       "chainage_m": 23900,
+       "type": "PIPE",
+       "nspans": 2,
+       "span_m": 1.2,
+       "amount": 1764000.0
+      },
+      {
+       "row": 11,
+       "chainage_m": 26150,
+       "type": "BOX",
+       "nspans": 1,
+       "span_m": 3.0,
+       "amount": 4410000.0
+      },
+      {
+       "row": 12,
+       "chainage_m": 28300,
+       "type": "PIPE",
+       "nspans": 1,
+       "span_m": 1.2,
+       "amount": 882000.0
+      },
+      {
+       "row": 13,
+       "chainage_m": 29650,
+       "type": "BOX",
+       "nspans": 1,
+       "span_m": 2.0,
+       "amount": 2940000.0
+      },
+      {
+       "row": 14,
+       "chainage_m": 31950,
+       "type": "BOX",
+       "nspans": 2,
+       "span_m": 2.0,
+       "amount": 5880000.0
+      },
+      {
+       "row": 15,
+       "chainage_m": 34600,
+       "type": "PIPE",
+       "nspans": 1,
+       "span_m": 1.2,
+       "amount": 882000.0
+      },
+      {
+       "row": 16,
+       "chainage_m": 35500,
+       "type": "BOX",
+       "nspans": 1,
+       "span_m": 3.0,
+       "amount": 4410000.0
+      },
+      {
+       "row": 17,
+       "chainage_m": 37150,
+       "type": "BOX",
+       "nspans": 1,
+       "span_m": 2.0,
+       "amount": 2940000.0
+      },
+      {
+       "row": 18,
+       "chainage_m": 38400,
+       "type": "PIPE",
+       "nspans": 2,
+       "span_m": 1.2,
+       "amount": 1764000.0
+      },
+      {
+       "row": 19,
+       "chainage_m": 39200,
+       "type": "BOX",
+       "nspans": 1,
+       "span_m": 2.0,
+       "amount": 2940000.0
+      }
+     ],
+     "total_cell": "I20",
+     "total": 52626000.0
+    }
+   },
+   "recap": [
+    {
+     "row": 6,
+     "description": "Sub Estimate No. 1 : Main Carriageway",
+     "sheet": "Abs-MCW",
+     "amount": 2004630000.0
+    },
+    {
+     "row": 7,
+     "description": "Sub Estimate No. 2 : Service Roads",
+     "sheet": "Abs-SR",
+     "amount": 112140000.0
+    },
+    {
+     "row": 8,
+     "description": "Sub Estimate No. 3 : Bridges",
+     "sheet": "Bridge",
+     "amount": 299635000.0
+    },
+    {
+     "row": 9,
+     "description": "Sub Estimate No. 4 : Grade Separators",
+     "sheet": "Grade Separator",
+     "amount": 162435000.0
+    },
+    {
+     "row": 10,
+     "description": "Sub Estimate No. 5 : CD Works",
+     "sheet": "Culvert",
+     "amount": 52626000.0
+    },
+    {
+     "row": 11,
+     "description": "Sub Estimate No. 6 : Junctions",
+     "sheet": "Abs-Junction",
+     "amount": 12500000.0
+    },
+    {
+     "row": 12,
+     "description": "Sub Estimate No. 7 : Bus Bays and Truck Lay-byes",
+     "sheet": "Abs-Bus Bay",
+     "amount": 10100000.0
+    },
+    {
+     "row": 13,
+     "description": "Sub Estimate No. 8 : Toll Plaza",
+     "sheet": "Abs-Toll",
+     "amount": 250000000.0
+    }
+   ],
+   "civil_cost_rs": 2904066000.0,
+   "gst_pct": 18,
+   "gst_rs": 522731880.0,
+   "tpc_rs": 3426797880.0,
+   "tpc_cell": "RECAP!C16",
+   "civil_cell": "RECAP!C14",
+   "project_length_cell": "RECAP!C3",
+   "uncached_formula_cells": []
+  },
+  "12_curve_report.xlsx": {
+   "role": "CURVE_REPORT",
+   "curves": [
+    {
+     "row": 4,
+     "start_m": 10800,
+     "end_m": 11100,
+     "hip_m": 10950.79,
+     "radius_m": 1200,
+     "Ls_m": 30,
+     "hand": "Left",
+     "speed_kmph": 100,
+     "e_pct": 3.7
+    },
+    {
+     "row": 5,
+     "start_m": 12600,
+     "end_m": 12860,
+     "hip_m": 12731.16,
+     "radius_m": 800,
+     "Ls_m": 35,
+     "hand": "Right",
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "row": 6,
+     "start_m": 13900,
+     "end_m": 14250,
+     "hip_m": 14075.45,
+     "radius_m": 2000,
+     "Ls_m": 30,
+     "hand": "Left",
+     "speed_kmph": 100,
+     "e_pct": 2.5
+    },
+    {
+     "row": 7,
+     "start_m": 15800,
+     "end_m": 16080,
+     "hip_m": 15942.6,
+     "radius_m": 600,
+     "Ls_m": 45,
+     "hand": "Right",
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "row": 8,
+     "start_m": 17900,
+     "end_m": 18200,
+     "hip_m": 18050.5,
+     "radius_m": 1500,
+     "Ls_m": 30,
+     "hand": "Left",
+     "speed_kmph": 100,
+     "e_pct": 3.0
+    },
+    {
+     "row": 9,
+     "start_m": 20800,
+     "end_m": 21040,
+     "hip_m": 20920.72,
+     "radius_m": 900,
+     "Ls_m": 30,
+     "hand": "Right",
+     "speed_kmph": 100,
+     "e_pct": 4.9
+    },
+    {
+     "row": 10,
+     "start_m": 23300,
+     "end_m": 23520,
+     "hip_m": 23412.24,
+     "radius_m": 450,
+     "Ls_m": 60,
+     "hand": "Left",
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "row": 11,
+     "start_m": 25600,
+     "end_m": 25900,
+     "hip_m": 25751.14,
+     "radius_m": 1000,
+     "Ls_m": 30,
+     "hand": "Right",
+     "speed_kmph": 100,
+     "e_pct": 4.4
+    },
+    {
+     "row": 12,
+     "start_m": 28800,
+     "end_m": 29060,
+     "hip_m": 28931.52,
+     "radius_m": 700,
+     "Ls_m": 40,
+     "hand": "Left",
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "row": 13,
+     "start_m": 31100,
+     "end_m": 31420,
+     "hip_m": 31271.44,
+     "radius_m": 360,
+     "Ls_m": 50,
+     "hand": "Right",
+     "speed_kmph": 80,
+     "e_pct": 7.0
+    },
+    {
+     "row": 14,
+     "start_m": 33900,
+     "end_m": 34150,
+     "hip_m": 34025.2,
+     "radius_m": 1800,
+     "Ls_m": 30,
+     "hand": "Left",
+     "speed_kmph": 100,
+     "e_pct": 2.5
+    },
+    {
+     "row": 15,
+     "start_m": 36800,
+     "end_m": 37100,
+     "hip_m": 36952.72,
+     "radius_m": 650,
+     "Ls_m": 45,
+     "hand": "Right",
+     "speed_kmph": 100,
+     "e_pct": 5.0
+    },
+    {
+     "row": 16,
+     "start_m": 38700,
+     "end_m": 38980,
+     "hip_m": 38840.76,
+     "radius_m": 1100,
+     "Ls_m": 30,
+     "hand": "Left",
+     "speed_kmph": 100,
+     "e_pct": 4.0
+    }
+   ],
+   "pvis": [
+    {
+     "chainage_m": 10000,
+     "elevation_m": 250.0,
+     "grade_in": null,
+     "grade_out": 0.008
+    },
+    {
+     "chainage_m": 12000,
+     "elevation_m": 266.0,
+     "grade_in": 0.008,
+     "grade_out": -0.006,
+     "type": "Crest",
+     "K": 150,
+     "length_m": 210.0
+    },
+    {
+     "chainage_m": 14000,
+     "elevation_m": 254.0,
+     "grade_in": -0.006,
+     "grade_out": 0.012,
+     "type": "Sag",
+     "K": 75,
+     "length_m": 135.0
+    },
+    {
+     "chainage_m": 16000,
+     "elevation_m": 278.0,
+     "grade_in": 0.012,
+     "grade_out": -0.01,
+     "type": "Crest",
+     "K": 150,
+     "length_m": 330.0
+    },
+    {
+     "chainage_m": 18000,
+     "elevation_m": 258.0,
+     "grade_in": -0.01,
+     "grade_out": 0.005,
+     "type": "Sag",
+     "K": 75,
+     "length_m": 112.5
+    },
+    {
+     "chainage_m": 20000,
+     "elevation_m": 268.0,
+     "grade_in": 0.005,
+     "grade_out": -0.004,
+     "type": "Crest",
+     "K": 150,
+     "length_m": 135.0
+    },
+    {
+     "chainage_m": 22000,
+     "elevation_m": 260.0,
+     "grade_in": -0.004,
+     "grade_out": 0.015,
+     "type": "Sag",
+     "K": 75,
+     "length_m": 142.5
+    },
+    {
+     "chainage_m": 24000,
+     "elevation_m": 290.0,
+     "grade_in": 0.015,
+     "grade_out": -0.012,
+     "type": "Crest",
+     "K": 150,
+     "length_m": 405.0
+    },
+    {
+     "chainage_m": 26000,
+     "elevation_m": 266.0,
+     "grade_in": -0.012,
+     "grade_out": 0.009000000000000001,
+     "type": "Sag",
+     "K": 75,
+     "length_m": 157.5
+    },
+    {
+     "chainage_m": 28000,
+     "elevation_m": 284.0,
+     "grade_in": 0.009000000000000001,
+     "grade_out": -0.006999999999999999,
+     "type": "Crest",
+     "K": 150,
+     "length_m": 240.0
+    },
+    {
+     "chainage_m": 30000,
+     "elevation_m": 270.0,
+     "grade_in": -0.006999999999999999,
+     "grade_out": 0.006,
+     "type": "Sag",
+     "K": 75,
+     "length_m": 97.5
+    },
+    {
+     "chainage_m": 32000,
+     "elevation_m": 282.0,
+     "grade_in": 0.006,
+     "grade_out": -0.009000000000000001,
+     "type": "Crest",
+     "K": 150,
+     "length_m": 225.0
+    },
+    {
+     "chainage_m": 34000,
+     "elevation_m": 264.0,
+     "grade_in": -0.009000000000000001,
+     "grade_out": 0.011000000000000001,
+     "type": "Sag",
+     "K": 75,
+     "length_m": 150.0
+    },
+    {
+     "chainage_m": 36000,
+     "elevation_m": 286.0,
+     "grade_in": 0.011000000000000001,
+     "grade_out": -0.005,
+     "type": "Crest",
+     "K": 150,
+     "length_m": 240.0
+    },
+    {
+     "chainage_m": 38000,
+     "elevation_m": 276.0,
+     "grade_in": -0.005,
+     "grade_out": 0.004,
+     "type": "Sag",
+     "K": 75,
+     "length_m": 67.5
+    },
+    {
+     "chainage_m": 40000,
+     "elevation_m": 284.0,
+     "grade_in": 0.004,
+     "grade_out": null
+    }
+   ],
+   "sheets": [
+    "HCR",
+    "HCR Data",
+    "VCR",
+    "VCR DATA"
+   ],
+   "hidden_sheets": [
+    "HCR Data",
+    "VCR DATA"
+   ]
+  },
+  "13_alignment.kmz": {
+   "role": "ALIGNMENT_KMZ",
+   "centreline_length_m": 30000,
+   "centreline_placemark": "Proposed Centreline",
+   "linestrings": 300,
+   "reversed_linestrings": 43,
+   "gap_m": 20,
+   "gap_near_m": 25000,
+   "vertex_spacing_m": 20,
+   "other_line_placemarks": [
+    "PROW Boundary LHS"
+   ],
+   "chainage_points": [
+    10000,
+    11000,
+    12000,
+    13000,
+    14000,
+    15000,
+    16000,
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    23000,
+    24000,
+    25000,
+    26000,
+    27000,
+    28000,
+    29000,
+    30000,
+    31000,
+    32000,
+    33000,
+    34000,
+    35000,
+    36000,
+    37000,
+    38000,
+    39000,
+    40000
+   ],
+   "origin_lonlat": [
+    78.2,
+    21.1
+   ],
+   "note": "geometry is tangents + circular arcs (no spirals) with the curve-report radii"
+  },
+  "09_main_report.pdf": {
+   "role": "MAIN_REPORT",
+   "limits": {
+    "start_m": 10000,
+    "end_m": 40000,
+    "length_km": 30.0,
+    "page": 2
+   },
+   "params": {
+    "design_speed_kmph": 100,
+    "carriageway_m": 7.0,
+    "paved_shoulder_m": 2.5,
+    "earthen_shoulder_m": 1.5,
+    "median_m": 5.0,
+    "row_m": 60.0,
+    "design_msa": 50,
+    "design_cbr_pct": 8.0,
+    "page": 2
+   },
+   "aadt": [
+    {
+     "station": "CS-1",
+     "chainage_m": 15200,
+     "vehicles": 18450,
+     "pcu": 26800,
+     "page": 2
+    },
+    {
+     "station": "CS-2",
+     "chainage_m": 31000,
+     "vehicles": 16900,
+     "pcu": 24300,
+     "page": 2
+    }
+   ],
+   "structure_counts": {
+    "MJB": 1,
+    "MNB": 3,
+    "VUP": 2,
+    "LVUP": 2,
+    "SVUP": 1,
+    "PUP": 1,
+    "BOX": 10,
+    "PIPE": 6,
+    "page": 2
+   },
+   "cost": {
+    "civil_cost_cr": 290.41,
+    "gst_pct": 18,
+    "tpc_cr": 342.68,
+    "civil_per_km_cr": 9.68,
+    "page": 2
+   },
+   "raster_pages": [],
+   "pages": 3
+  },
+  "10_pavement_report.pdf": {
+   "role": "PAVEMENT_REPORT",
+   "params": {
+    "design_period_years": 20,
+    "ldf": 0.75,
+    "vdf": 4.5,
+    "growth_pct": 5.0,
+    "design_msa": 50,
+    "page": 1,
+    "design_cbr_pct": 8.0,
+    "effective_cbr_pct": 8.0,
+    "cbr_tests": [
+     {
+      "chainage_m": 11000,
+      "cbr_pct": 9.2
+     },
+     {
+      "chainage_m": 16000,
+      "cbr_pct": 8.4
+     },
+     {
+      "chainage_m": 21000,
+      "cbr_pct": 10.1
+     },
+     {
+      "chainage_m": 26000,
+      "cbr_pct": 8.0
+     },
+     {
+      "chainage_m": 31000,
+      "cbr_pct": 9.6
+     },
+     {
+      "chainage_m": 36000,
+      "cbr_pct": 8.8
+     }
+    ]
+   },
+   "crust_mm": {
+    "Bituminous Concrete (BC)": 40,
+    "Dense Bituminous Macadam (DBM)": 100,
+    "Wet Mix Macadam (WMM)": 250,
+    "Granular Sub-Base (GSB)": 200,
+    "Subgrade": 500
+   },
+   "pages": 1
+  }
+ },
+ "project": {
+  "name": "Four-Laning of Demopur - Testnagar Section of NH-999X (Design Ch. 10+000 to Design Ch. 40+000) on Hybrid Annuity Mode in the State of Exampleland",
+  "nh": "NH-999X",
+  "start_m": 10000,
+  "end_m": 40000,
+  "length_km": 30.0,
+  "design_speed_kmph": 100,
+  "terrain": "plain/rolling",
+  "lanes": 4,
+  "carriageway_m": 7.0,
+  "lane_width_m": 3.5,
+  "paved_shoulder_m": 2.5,
+  "earthen_shoulder_m": 1.5,
+  "median_m": 5.0,
+  "row_m": 60.0,
+  "design_msa": 50,
+  "design_cbr_pct": 8.0,
+  "gst_pct": 18,
+  "revision": "R2",
+  "tcs_types": {
+   "TCS-1": {
+    "desc": "Four-Lane Divided Carriageway with Raised Median, Embankment up to 3.0 m",
+    "carriageway": 7.0,
+    "paved_shoulder": 2.5,
+    "earthen_shoulder": 1.5,
+    "median": 5.0,
+    "service_road": 0.0,
+    "row": 60.0
+   },
+   "TCS-2": {
+    "desc": "Four-Lane Divided Carriageway with Raised Median, Embankment above 3.0 m",
+    "carriageway": 7.0,
+    "paved_shoulder": 2.5,
+    "earthen_shoulder": 1.5,
+    "median": 5.0,
+    "service_road": 0.0,
+    "row": 60.0
+   },
+   "TCS-3": {
+    "desc": "Four-Lane Built-up Section with 7.0 m Service Roads on Both Sides",
+    "carriageway": 7.0,
+    "paved_shoulder": 2.5,
+    "earthen_shoulder": 0.0,
+    "median": 5.0,
+    "service_road": 7.0,
+    "row": 60.0
+   },
+   "TCS-4": {
+    "desc": "Approach to Grade Separated Structure with RS Wall and 7.0 m Slip Roads on Both Sides",
+    "carriageway": 7.0,
+    "paved_shoulder": 2.5,
+    "earthen_shoulder": 0.0,
+    "median": 5.0,
+    "service_road": 7.0,
+    "row": 60.0
+   }
+  }
+ }
+}
