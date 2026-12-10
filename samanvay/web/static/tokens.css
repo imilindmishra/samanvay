@@ -77,11 +77,42 @@
   --hl-fill: rgba(255, 196, 0, 0.32);
   --hl-stroke: #b54a00;
 
-  /* Layout */
+  /* Roles (use these in components; the names above stay as the raw palette) */
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --primary-weak: var(--accent-weak);
+  --success: var(--ok);
+  --success-bg: var(--ok-bg);
+  --danger: var(--error);
+  --danger-bg: var(--error-bg);
+  --warning: var(--warn);
+  --warning-bg: var(--warn-bg);
+  --mark: var(--hl-stroke);       /* current evidence, selected stretch on the chainage strip */
+  --mark-bg: var(--hl-fill);
+  --backdrop: rgba(27, 31, 39, 0.4);
+
+  /* Type roles */
+  --fs-value: 18px;   /* the values that disagree, on the finding summary */
+
+  /* Motion: only as a response to an action */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout. Breakpoints (media queries cannot read variables): compact < 1024 px, wide >= 1600 px */
   --header-h: 48px;
-  --tabs-h: 40px;
-  --pane-list: 30%;
-  --pane-viewer: 45%;
-  --pane-card: 25%;
-  --pane-list-2col: 360px;
+  --subnav-h: 44px;
+  --strip-h: 40px;
+  --pane-list: 380px;
+  --pane-list-wide: 460px;
+  --control-h: 32px;
+  --control-h-touch: 44px;
+  --sev-w: 76px;
+  --page-w: 1200px;
+  --read-w: 760px;
+  --field-w: 160px;
+  --field-w-wide: 380px;
+  --cell-w: 112px;
+  --dot: 9px;
+  --pill: 999px;
 }
