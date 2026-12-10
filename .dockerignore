@@ -1,0 +1,13 @@
+# Build context = samanvay/. Sample-derived and local data never enter the image.
+private/
+data/
+runs/
+public_pkgs/
+sandbox/
+**/__pycache__/
+*.pyc
+*.sqlite
+*.db
+*.db-*
+.git/
+tests/fixtures/synth_clean/

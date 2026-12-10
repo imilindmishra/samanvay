@@ -1,0 +1,65 @@
+SAMANVAY
+Copyright 2026 the SAMANVAY team. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components
+----------------------
+Installed separately with `pip install --only-binary=:all: --no-deps -r requirements.txt`; requirements.txt pins every one
+of them, including transitive dependencies, with sha256 hashes. Licences as declared in each package's metadata.
+
+PyMuPDF and the AGPL (QUESTIONS.md Q-21)
+  PyMuPDF is dual-licensed: GNU AGPL-3.0 or an Artifex commercial licence. SAMANVAY uses it under AGPL-3.0. Our own
+  code stays Apache-2.0; the submission bundle ships the full source of this project, which meets the AGPL terms,
+  including for users of the hosted site. If NHAI needs a stack without AGPL, PyMuPDF can be replaced by pdfplumber +
+  pypdfium2 (MIT / Apache-2.0 / BSD-3-Clause) at some loss of table quality (about one day of work).
+
+Direct dependencies
+- pymupdf 2.2 (AGPL-3.0 or Artifex commercial; used under AGPL-3.0)
+- pdfplumber 0.11.11 (MIT)
+- openpyxl 3.1.5 (MIT)
+- fastapi 0.166.0 (MIT)
+- uvicorn 0.56.0 (BSD-3-Clause)
+- python-multipart 0.0.34 (Apache-2.0)
+- rapidfuzz 3.14.7 (MIT) - near-duplicate estimate items (string similarity, no model)
+- rapidocr-onnxruntime 1.2.3 (Apache-2.0) - OCR of drawing title blocks (bundled ONNX models, run locally)
+- opencv-python-headless 5.1.0.95 (Apache-2.0; bundled libraries under their own licences) - rapidocr-onnxruntime
+
+Transitive dependencies
+- annotated-doc 0.0.7 (MIT) - fastapi
+- annotated-types 0.8.0 (MIT) - pydantic
+- anyio 4.16.0 (MIT) - starlette
+- cffi 2.1.1 (MIT-0) - cryptography
+- charset-normalizer 3.5.3 (MIT) - pdfminer.six
+- click 8.5.1 (BSD-3-Clause) - uvicorn
+- cryptography 51.0.1 (Apache-2.0 OR BSD-3-Clause) - pdfminer.six
+- et-xmlfile 2.0.0 (MIT) - openpyxl
+- flatbuffers 25.12.19 (Apache-2.0) - onnxruntime
+- h11 0.16.0 (MIT) - uvicorn
+- idna 3.21 (BSD-3-Clause) - anyio
+- networkx 3.7 (BSD-3-Clause) - pymupdf
+- numpy 2.5.5 (BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0) - pymupdf, onnxruntime, rapidocr-onnxruntime, opencv-python-headless, shapely
+- onnxruntime 1.32.0 (MIT) - pymupdf, rapidocr-onnxruntime
+- opentelemetry-api 1.46.1 (Apache-2.0) - fastapi (API package only; SAMANVAY configures no exporter, sends nothing)
+- packaging 26.4 (Apache-2.0 OR BSD-2-Clause) - onnxruntime
+- pdfminer-six 20260107 (pdfminer.six; MIT) - pdfplumber
+- pillow 13.0.0 (MIT-CMU) - pdfplumber, rapidocr-onnxruntime
+- protobuf 7.36.2 (BSD-3-Clause) - onnxruntime
+- psutil 7.2.2 (BSD-3-Clause) - pymupdf
+- pyclipper 1.4.0 (MIT) - rapidocr-onnxruntime
+- pycparser 3.12 (BSD-3-Clause) - cffi
+- pydantic 2.14.4 (MIT) - fastapi
+- pydantic-core 2.50.5 (MIT) - pydantic
+- pymupdf-layout 2.2 (empty placeholder package from Artifex, no code) - pymupdf
+- pymupdf4llm 2.2 (empty placeholder package from Artifex, no code) - pymupdf
+- pypdfium2 5.15.2 (BSD-3-Clause, Apache-2.0; bundled PDFium and its dependency licences) - pdfplumber
+- pyyaml 6.0.4 (MIT) - pymupdf, rapidocr-onnxruntime
+- shapely 2.2.0 (BSD-3-Clause) - rapidocr-onnxruntime
+- six 1.17.0 (MIT) - rapidocr-onnxruntime
+- starlette 1.10.0 (BSD-3-Clause) - fastapi
+- tabulate 0.10.0 (MIT) - pymupdf
+- typing-extensions 4.16.0 (PSF-2.0) - pydantic, fastapi
+- typing-inspection 0.4.5 (MIT) - pydantic, fastapi
+
+
+Deployment
+- Python 3.12 (PSF-2.0) - Docker base image python:3.12-slim (Debian; pinned by digest in deploy/Dockerfile)
+- Caddy 2 (Apache-2.0) - reverse proxy in the Docker deployment (pinned by digest in deploy/compose.yaml)

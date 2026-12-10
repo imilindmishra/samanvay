@@ -1,0 +1,17 @@
+# Sample-derived and local data never enter the repository
+private/
+data/
+runs/
+build/
+public_pkgs/*
+!public_pkgs/MANIFEST.csv
+.coverage
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.log
+*.pid
