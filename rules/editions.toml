@@ -1,0 +1,55 @@
+# Current code editions for C18 (T-25). One entry per code: the current edition and the clause-register row
+# that documents it (`row`; the rule cites that row, so an UNVERIFIED row caps the finding to Advisory).
+# Editions come from the register and research/standards/<code>.md ("Latest edition as of Dec 2026").
+# Codes left out on purpose (register has no row for the current edition): IRC:9 (2022 current, register only
+# 1972), IRC:SP:99 (2023 current, register only 2013). Citations of codes not listed here are NOT_VERIFIABLE.
+#
+# max_lanes: the code is a manual for highways of at most this many lanes (from its title, e.g. IRC:SP:73
+# "... for Two Laning of Highways ..."); citing it in a schedule of a wider project is flagged.
+# MoRTH: the 6th Revision replaces the 5th for tenders received from the date in register row R198
+# (rule param morth_6th_rev_effective); before that date the previous revision is still current.
+
+[MoRTH]
+current = "6"
+previous = "5"
+row = "R198"
+
+[codes]
+"IRC:SP:84" = { current = "2019", row = "R001" }
+"IRC:SP:73" = { current = "2018", row = "R092", max_lanes = 2 }
+"IRC:SP:87" = { current = "2019", row = "R088" }
+"IRC:SP:88" = { current = "2019", row = "R434" }
+"IRC:SP:59" = { current = "2019", row = "R332" }
+"IRC:SP:102" = { current = "2014", row = "R357" }
+"IRC:SP:13" = { current = "2022", row = "R271" }
+"IRC:SP:19" = { current = "2020", row = "R132" }
+"IRC:SP:23" = { current = "1983", row = "R120" }
+"IRC:SP:30" = { current = "2019", row = "R143" }
+"IRC:SP:44" = { current = "1996", row = "R487" }
+"IRC:SP:55" = { current = "2014", row = "R142" }
+"IRC:5" = { current = "2024", row = "R252" }
+"IRC:6" = { current = "2017", row = "R339" }
+"IRC:8" = { current = "1980", row = "R472" }
+"IRC:15" = { current = "2017", row = "R325" }
+"IRC:25" = { current = "1967", row = "R476" }
+"IRC:27" = { current = "2009", row = "R335" }
+"IRC:35" = { current = "2015", row = "R389" }
+"IRC:37" = { current = "2018", row = "R145" }
+"IRC:38" = { current = "1988", row = "R117" }
+"IRC:58" = { current = "2015", row = "R199" }
+"IRC:64" = { current = "1990", row = "R133" }
+"IRC:67" = { current = "2022", row = "R364" }
+"IRC:73" = { current = "2023", row = "R489" }
+"IRC:75" = { current = "2015", row = "R139" }
+"IRC:78" = { current = "2020", row = "R356" }  # split: Part 1-2024 / Part 2-2020; older than 2020 is superseded
+"IRC:79" = { current = "2019", row = "R442" }
+"IRC:80" = { current = "2022", row = "R464" }
+"IRC:93" = { current = "1985", row = "R479" }
+"IRC:98" = { current = "2011", row = "R144" }
+"IRC:99" = { current = "2018", row = "R450" }
+"IRC:103" = { current = "2022", row = "R455" }
+"IRC:106" = { current = "1990", row = "R135" }
+"IRC:108" = { current = "2015", row = "R136" }
+"IRC:112" = { current = "2020", row = "R344" }
+"IRC:119" = { current = "2015", row = "R413" }
+"IS:383" = { current = "2016", row = "R363" }

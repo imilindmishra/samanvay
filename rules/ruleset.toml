@@ -1,0 +1,665 @@
+# SAMANVAY rule pack (T-19). Rules as data; API in samanvay/rules/README.md.
+#
+# Keys per [[rule]]:
+#   id        unique ("C14"; a second rule for the same check gets a suffix: "C24-BOQ", "C04-GAD")
+#   family    eval family: CHAINAGE STRUCTURE DIMENSION GEOMETRY CROSS-PARAM BOQ COMPLETENESS EDITION KMZ COVERAGE
+#   title, fn ("samanvay.rules.<module>:<function>"), severity (default when it FINDs), moscow (MUST/SHOULD)
+#   params    code values ONLY as {clause = "Rnnn"} (optionally part = i for "a / b" values);
+#             plain literals are internal tolerances, never IRC/MoRTH values.
+#   clause_ids extra register rows relied on (params' rows are added automatically)
+#   basis     requirement text when no clause applies (internal consistency)
+#   needs     ["entity.attribute", ...] facts that must exist, else NOT_VERIFIABLE
+#   deviation_key  Schedule D deviation key; a FINDING covered by such a deviation becomes PASS
+#   explain   rule logic in plain engineer words; action = suggested compliance action template
+#             (placeholders: {observed} {required} {chainage} {clause} {key} {message} + any param)
+
+# ---------------- CHAINAGE (T-20, samanvay/rules/chainage.py) ----------------
+[[rule]]
+id = "C01"
+family = "CHAINAGE"
+title = "Project limits and length agree across documents"
+fn = "samanvay.rules.chainage:c01_project_limits"
+severity = "Major"
+basis = "Internal consistency (contract scope: Schedules A/B define the project highway)"
+explain = "Project start and end chainage of Schedule B (else Schedule A) are the reference. The other schedule's start/end and every stated project length (Sch B, main report, traffic report, PPT, cost estimate) are compared with it; a length agrees within the rounding of its printed decimals. A document that also states the right length elsewhere is not flagged."
+action = "Reconcile the project limits/length at {chainage}: the DPR states {observed} where {required}. Correct the documents so all state the same limits."
+[rule.params]
+chainage_tol_m = 10
+length_tol_m = 1
+
+[[rule]]
+id = "C02"
+family = "CHAINAGE"
+title = "TCS schedule coverage: no gaps/overlaps, To-From = Length, sum = project length"
+fn = "samanvay.rules.chainage:c02_tcs_coverage"
+severity = "Major"
+basis = "Internal consistency (TCS applicability ranges must cover the project length exactly once)"
+explain = "TCS rows (TCS schedule and the Schedule B TCS table) are sorted by From chainage (per side when the schedule has LHS/RHS rows); each row's To-From must equal its stated length, consecutive rows must meet without gap or overlap, the first row must start and the last end at the project limits, and the rows must add up to the project length."
+action = "Correct the TCS schedule at {chainage}: {observed}; expected {required}."
+[rule.params]
+chainage_tol_m = 10
+length_tol_m = 1
+
+[[rule]]
+id = "C05"
+family = "CHAINAGE"
+title = "Schedule-internal sums equal stated totals"
+fn = "samanvay.rules.chainage:c05_schedule_sums"
+severity = "Minor"
+basis = "Internal consistency (listed lengths must add up to the stated totals)"
+explain = "A table's stated Total rows (service/slip roads, drains, separators ...) are compared with the sum of their own column (Length / Total column, else LHS + RHS, else To - From; LHS and RHS sub-totals with their side column; count totals with the count column) over the rows they close: a sub-total the rows since the previous total, a grand total the rows since the previous grand total. Integer-printed rows add up exactly (flat 1 m tolerance or the total's printed rounding); a count total off by one is Advisory (rounding). TCS type and grand totals with their rows; summary-table structure counts (Schedule B, Schedule A) with the number of structures listed. Generic culvert/bridge lists are compared with the summed kinds."
+action = "Correct the listed lengths or the stated total ({observed} vs {required})."
+[rule.params]
+length_tol_m = 1
+
+[[rule]]
+id = "C23"
+family = "CHAINAGE"
+title = "Chainage hygiene: format, from < to, ascending, within limits"
+fn = "samanvay.rules.chainage:c23_chainage_hygiene"
+severity = "Minor"
+basis = "Internal consistency (chainage notation)"
+explain = "Every range row must run forwards (From < To); design-chainage ranges and Schedule B/C/D structure, junction and facility chainages must fall within the project limits. Existing chainages are not checked against the design limits. Row order (Advisory): rows are judged within runs of consecutive rows of one item type (first text cell, else a plain-text remark; a row with a blank type continues its run, e.g. across a page break), so a new type starts a new sequence; when most rows sit in runs shorter than 5 rows the whole table is judged as printed. A sequence with lists of at least 5 rows for two or more sides, or that does not ascend as printed, is judged per side. In a sequence of at least 5 rows, a row outside the longest ascending run is reported when such rows are at most max(1, 10 %) of the sequence."
+action = "Correct the chainage at {chainage}: {observed} ({required})."
+[rule.params]
+chainage_tol_m = 10
+
+[[rule]]
+id = "C42"
+family = "CHAINAGE"
+title = "Range tables add up: row length and totals"
+fn = "samanvay.rules.chainage:c42_range_tables"
+severity = "Minor"
+basis = "Internal consistency (a range table's lengths must follow from its chainages)"
+explain = "Every Schedule B-D table row with From and To chainages and a Length (or LHS / RHS lengths) is checked, whatever the table lists (Schedule C/D tables and Schedule B walls, barriers, footpaths ... are read generically). Each row's stated Length and each side length must equal To - From (within 1 m or the rounding of the printed length), LHS + RHS must equal the row's Length, and each Total row must equal the sum of its own column over the rows it closes (sub-totals and grand totals separately; a total printed in km agrees within its printed rounding); exactly twice the span is a both-sides figure and agrees. Slip/connecting roads, ramps, loops and rows at a junction have their own length: only LHS + RHS = Length is checked for them. Overlapping ranges (C24-RANGE), row order and backward rows (C23) are not checked here; totals of tables C05 already checks are not repeated."
+action = "Correct the chainages or the length ({observed} vs {required})."
+[rule.params]
+length_tol_m = 1
+
+[[rule]]
+id = "C24-RANGE"
+family = "STRUCTURE"
+title = "Schedule B range tables: the same stretch listed twice"
+fn = "samanvay.rules.chainage:c24_range_overlaps"
+severity = "Minor"
+basis = "Internal consistency (a stretch of wall, barrier, footpath, service road ... is listed once per side)"
+explain = "Within one Schedule B range table (walls, barriers, footpaths, work zones, service roads, drains ...; a table continued over pages is one table), two rows on the same side (a both-sides row meets either side) and of the same kind (first text cell, e.g. barrier type; ignored in a table of 5+ rows where it is unique per row, such as a place name) whose chainage stretches overlap or contain each other by more than min_overlap_m are reported. Adjacent stretches (next From = previous To) are not. Slip/connecting roads, TCS rows (C02) and rows on another road's chainage are not compared."
+action = "Remove the duplicate row or correct the chainages ({observed}; {required})."
+[rule.params]
+min_overlap_m = 10
+
+[[rule]]
+id = "C15-RANGE"
+family = "DIMENSION"
+title = "Schedule B range-row widths: plausible and equal to the width their TCS type states"
+fn = "samanvay.rules.chainage:c15_range_widths"
+severity = "Minor"
+basis = "Internal consistency (a range row's width column holds a width; it matches the TCS type the row names)"
+explain = "Road width columns of Schedule B range rows are checked: columns naming carriageway, lane, shoulder, service or slip road, footpath or paved width, and a plain 'Width' column of a service or slip road table; ROW / right of way, land, formation and corridor widths are skipped (not read as the road's width). Such a width must lie between width_min_m and width_max_m (a length typed into the width cell is not a width; the band is a plausibility check, not a code value). A service or slip road row that names a TCS type whose Schedule B description states that road's width must state the same width (within width_tol_m)."
+action = "Correct the width at {chainage}: {observed} ({required})."
+[rule.params]
+width_min_m = 0.3
+width_max_m = 30
+width_tol_m = 0.1
+
+# ---------------- STRUCTURE (T-21, samanvay/rules/structure.py) ----------------
+[[rule]]
+id = "C03"
+family = "STRUCTURE"
+title = "Structure list reconciliation: Sch B vs cost estimate vs P&P"
+fn = "samanvay.rules.structure:c03_structure_reconciliation"
+severity = "Major"
+basis = "Internal consistency (Schedule B defines the structures in scope)"
+explain = "Schedule B structures are matched one-to-one with the cost estimate and P&P callouts by type family and chainage (nearest first, within the match tolerance); a structure present in one and absent from the other is reported. Missing from the estimate is Critical. A family the other document does not itemise, a retained structure, or an absent document is not verifiable."
+action = "Add or remove the structure at {chainage} so Schedule B, the estimate and the drawings list the same structures ({observed})."
+[rule.params]
+match_tol_m = 50
+
+[[rule]]
+id = "C04"
+family = "STRUCTURE"
+title = "Structure attributes agree: type, span arrangement, length, width, skew"
+fn = "samanvay.rules.structure:c04_structure_attributes"
+severity = "Major"
+basis = "Internal consistency (same structure, same dimensions in every document)"
+explain = "For each structure matched as in C03, type family (a syphon or culvert in one document and another type in the other is flagged), span arrangement (every span within tolerance), overall length, width and skew (within tolerance; 'no skew' counts as 0, a blank abstains) in the estimate and P&P callouts are compared with Schedule B. The estimate is read from every structure table on every structure sheet: type, spans, skew and the one overall-width column (part widths such as carriageway or median are not used); the estimate's overall length is not read, so length is compared only where the P&P states it. A structure Schedule B retains or rehabilitates is also compared with the Schedule A existing structure of the same family, chainage (within tolerance) and span arrangement (width). GAD comparisons are rule C04-GAD."
+action = "Make the {key} the same in all documents ({observed} vs {required})."
+[rule.params]
+match_tol_m = 50
+skew_tol_deg = 1
+length_tol_m = 1
+width_tol_m = 0.05
+span_tol_m = 0.05
+existing_width_tol_m = 0.005   # Sch A vs Sch B existing width: one surveyed value printed twice (to the cm)
+
+[[rule]]
+id = "C14"
+family = "DIMENSION"
+title = "Clearances at VUP/LVUP/SVUP and overpasses vs IRC:SP:84"
+fn = "samanvay.rules.structure:c14_clearances"
+severity = "Critical"
+deviation_key = "clearance"
+explain = "Vertical clearance and horizontal clearance (largest clear span) of each VUP/LVUP/SVUP in Schedule B are compared with the IRC:SP:84 minimum for its type; VOP vertical clearance with the overpass minimum. A deviation listed in Schedule D is not a finding."
+action = "Provide at least {required} at the structure at {chainage} (DPR: {observed}) or list a permitted deviation in Schedule D."
+[rule.params]
+vup_vertical_m = { clause = "R043", part = 0 }
+vup_horizontal_m = { clause = "R043", part = 1 }
+lvup_vertical_m = { clause = "R044", part = 0 }
+lvup_horizontal_m = { clause = "R044", part = 1 }
+svup_vertical_m = { clause = "R045", part = 0 }
+svup_horizontal_m = { clause = "R045", part = 1 }
+overpass_vertical_m = { clause = "R046" }
+
+[[rule]]
+id = "C24"
+family = "STRUCTURE"
+title = "Duplicate structures / facilities (same item twice or within match tolerance)"
+fn = "samanvay.rules.structure:c24_duplicate_structures"
+severity = "Minor"
+basis = "Internal consistency (each item listed once)"
+explain = "Schedule B structures of the same type and the same span arrangement within the duplicate tolerance of each other are flagged as possible duplicates (each table row counts, so a row repeated with the same chainage is caught)."
+action = "Check whether the item at {chainage} is listed twice ({observed}); remove the duplicate."
+[rule.params]
+dup_tol_m = 50
+
+[[rule]]
+id = "C38"
+family = "STRUCTURE"
+title = "Culvert definition: structures longer than the culvert limit classed as bridges"
+fn = "samanvay.rules.structure:c38_culvert_class"
+severity = "Minor"
+explain = "A Schedule B structure classed as a culvert (box/slab, pipe culverts excepted) whose stated length, or else sum of clear spans, exceeds the IRC:5 culvert limit should be classed as a bridge."
+action = "Re-classify the structure at {chainage} ({observed}) as a bridge or correct its length ({required})."
+[rule.params]
+culvert_max_length_m = { clause = "R228" }
+
+# ---------------- CROSS-PARAM (T-22, samanvay/rules/consistency.py) ----------------
+[[rule]]
+id = "C07"
+family = "CROSS-PARAM"
+title = "Cost figures agree: estimate, main report, PATSC PPT"
+fn = "samanvay.rules.consistency:c07_cost_figures"
+severity = "Major"
+basis = "Internal consistency (one cost figure per item across documents)"
+explain = "TPC, civil cost and GST % are compared across the cost estimate, main report and PATSC presentation; the estimate is the reference. A figure agrees when it equals any of the estimate's recap figures (e.g. HAM and EPC recaps) within Rs 1 or the rounding of the printed figure, whichever is larger. The cost break-up by component is rule C07-SPLIT. A total-project or civil cost stated per km is not read."
+needs = ["param.tpc_cr"]
+action = "Use one value for {key} in every document ({observed} vs {required})."
+[rule.params]
+money_tol_inr = 1
+pct_tol = 0.01
+
+[[rule]]
+id = "C07-SPLIT"
+family = "CROSS-PARAM"
+title = "Cost break-up agrees with the estimate"
+fn = "samanvay.rules.consistency:c07_cost_breakup"
+severity = "Minor"
+basis = "Internal consistency (one amount per cost component across documents)"
+explain = "Each cost break-up line of the main report and PATSC presentation (grade-separated structures, junctions, bus bays, environmental mitigation, ...) is matched by component name to the estimate's recap line for the same component and must equal it within Rs 1 or the rounding of the printed figure (Rs or crore), whichever is larger. A component the estimate lists twice on one sheet, or a label naming two components, is not compared. A row is read only when its unit (Rs, lakh, crore) is known from the row or the amount header above it; rate tables (per km, unit cost) and rows measuring length, area or counts are not read. Cost per km is not checked."
+action = "Use one value for {key} in every document ({observed} vs {required})."
+[rule.params]
+money_tol_inr = 1
+
+[[rule]]
+id = "C08"
+family = "CROSS-PARAM"
+title = "Package-level parameters agree across documents"
+fn = "samanvay.rules.consistency:c08_package_parameters"
+severity = "Major"
+basis = "Internal consistency (one value per design parameter across the package)"
+explain = "Design speed, lanes, ROW and carriageway/lane/shoulder/median widths are compared across the schedules, main report, pavement report and PPT; the first schedule that states a value (D, then B, A, C) is the reference. A document agrees when any value it states matches. Project length is checked by C01 and pavement crust/msa by C25."
+action = "Make {key} the same in all documents ({observed} vs {required})."
+[rule.params]
+width_tol_m = 0.05
+length_tol_pct = 0.5
+
+[[rule]]
+id = "C08-EXIST"
+family = "CROSS-PARAM"
+title = "Existing lane configuration vs existing carriageway (Schedule A)"
+fn = "samanvay.rules.consistency:c08_existing_lanes"
+severity = "Minor"
+basis = "Internal consistency (Schedule A describes one existing road in its stretch and carriageway tables)"
+explain = "For every stretch of the Schedule A existing-road table, the lane configuration text is read as a carriageway arrangement and compared with the carriageway table of the same Schedule A over the overlapping chainage. Both cells are read only when the whole cell is one of a short list of forms. Lane text: one lane count (single / intermediate / one / two / four / six / eight lane, '2L', '4L'), optionally with 'divided' / 'undivided' and paved shoulder / service road wording, or 'single / dual / divided carriageway'; two lanes or fewer = single carriageway (a two-lane 'divided' road is not judged), four lanes and more = dual (a four-lane 'undivided' road is not judged: it may be printed as two halves). Carriageway cell: one width = single; 'a + a', 'a & a', 'a and a' or '2 x a' with equal carriageway-sized widths = dual; or the words single / dual. Each stretch is reported at most once. Not judged: any other wording (per-direction counts, ranges, alternatives, decimals, 'varies', widths per side), stretches with no overlapping carriageway row, lane-sized widths, and any single width over a dual stretch (it may be the width of one carriageway, or the total of both); only the word 'single' is judged against a dual stretch."
+action = "Reconcile Schedule A for the existing road: the stretch table gives {required} but {observed}. Correct the lane configuration or the carriageway table."
+[rule.params]
+min_overlap_m = 20
+min_carriageway_m = 5.0
+
+[[rule]]
+id = "C19"
+family = "CROSS-PARAM"
+title = "Facilities agree: Sch B vs Sch C vs estimate"
+fn = "samanvay.rules.consistency:c19_facilities"
+severity = "Major"
+basis = "Internal consistency (each facility in Schedules B/C and the estimate)"
+explain = "Bus bays, truck lay-byes, toll plazas and rest areas are matched by type and chainage between Schedules B and C (when both list them), and the number of each in the schedule is compared with the estimate lines counted in Nos/LS. A type with no estimate line is reported as not verifiable."
+action = "List the {key} at {chainage} consistently in Schedules B, C and the estimate ({observed})."
+[rule.params]
+match_tol_m = 50
+
+[[rule]]
+id = "C20"
+family = "CROSS-PARAM"
+title = "Junction list agrees: Sch B vs P&P vs estimate"
+fn = "samanvay.rules.consistency:c20_junctions"
+severity = "Major"
+basis = "Internal consistency (junction count, chainage and type)"
+explain = "Schedule B junctions are matched by chainage with any other document that lists junctions (P&P when extracted), and their number is compared with the junction lines of the estimate counted in Nos."
+needs = ["junction.chainage_m"]
+action = "Reconcile the junction at {chainage} ({observed} vs {required})."
+[rule.params]
+match_tol_m = 50
+
+[[rule]]
+id = "C36"
+family = "CROSS-PARAM"
+moscow = "SHOULD"
+title = "Traffic figures agree: traffic report, main report, PPT"
+fn = "samanvay.rules.consistency:c36_traffic"
+severity = "Minor"
+basis = "Internal consistency (AADT/PCU, growth rates, base year)"
+explain = "AADT (vehicles/day), PCU/day, CVPD (commercial vehicles per day) and traffic growth rates are compared across the traffic report, main report, PPT and pavement report (reference: the first in that order). Vehicle, PCU and CVPD counts are compared exactly: a count that nearly equals a reference count (within 2 %) without matching it is flagged as a copying error; a very different count is another section or year. Growth rates agree within the tolerance (% of the reference). Base year is not extracted yet."
+action = "Use one value for {key} ({observed} vs {required})."
+[rule.params]
+pct_tol = 0.5
+
+# ---------------- BOQ (T-23, samanvay/rules/boq.py) ----------------
+[[rule]]
+id = "C06"
+family = "BOQ"
+title = "Estimate arithmetic: qty x rate = amount, roll-ups, hard-coded overrides"
+fn = "samanvay.rules.boq:c06_estimate_arithmetic"
+severity = "Major"
+basis = "Internal consistency (arithmetic of the estimate)"
+explain = "Each line's quantity x rate is recomputed and compared with its amount to Rs 1 (rates per 10/100/1000 units allowed where the amount is a formula); SUM sub-totals must cover every line above them; abstract lines must equal the sheet totals they quote; recap sub-estimates must add up to the civil cost, and civil cost plus the lines below it to the TPC (only when those lines do not quote hidden recap sub-totals); a constant where the neighbouring cells hold formulas is flagged, unless the cell the neighbouring links imply for its row (same column of the same sheet: shifted like the neighbours' other links, copied down, or the matching Total row in order) holds the same value to the printed decimals (then PASS: typed value equals its source, link it); when that source differs, the finding shows it; formula cells with cached errors (#REF!, #N/A, #DIV/0!) are reported once per sheet with the cells where the error starts. Critical if the error changes the TPC by more than the threshold."
+action = "Correct the amount at {key} ({observed}; recomputed {required})."
+[rule.params]
+money_tol_inr = 1
+tpc_critical_pct = 1.0
+
+[[rule]]
+id = "C06-SUM"
+family = "BOQ"
+title = "Estimate SUM ranges that stop short of the rows next to them"
+fn = "samanvay.rules.boq:c06_sum_ranges"
+severity = "Major"
+basis = "Internal consistency (arithmetic of the estimate)"
+explain = "On every sheet of the estimate workbook, a total written as =SUM(first:last) over one column is compared with the column next to its range: numbers in the rows directly below (or above) the range, up to the next blank, text, Total/Say row or column-numbering row, that no other formula of the workbook refers to (any sheet, any column: a grand total, a net amount, a rate divisor, a quoting cell, a whole-column/row reference such as A:B or a defined name all count as a use), are reported as left out. A typed row saying 'as per', 'BOQ', 'check' or 'difference' is never treated as a left-out line. When the sheet uses, or is reached by, INDIRECT/OFFSET/INDEX, references cannot all be seen: the finding is Minor and says only that no direct reference was found. SUMs copied down a data column (rows without a Total label) and bill sub-totals already checked by C06 are skipped."
+action = "Extend the range at {key} ({observed}) to include the omitted rows: {required}."
+
+[[rule]]
+id = "C06-LINK"
+family = "BOQ"
+title = "Cross-sheet link pointing to a different sheet than its neighbours"
+fn = "samanvay.rules.boq:c06_link_outliers"
+severity = "Advisory"
+basis = "Internal consistency (formula links of the estimate)"
+explain = "In a column of plain links to another sheet (='Sheet'!A1), at least three cells link the same sheet and exactly one links a different sheet, while the other cells of that row also link the common sheet. The odd link likely picks up a quantity or unit from the wrong measurement sheet; the officer confirms."
+action = "Check the link at {key} ({observed}); expected {required}."
+
+[[rule]]
+id = "C06-LABEL"
+family = "BOQ"
+title = "Total or percentage line whose label states a different composition than its formula"
+fn = "samanvay.rules.boq:c06_label_formula"
+severity = "Major"
+basis = "Internal consistency (labels vs formulas of the estimate)"
+explain = "A row label that states what it adds, e.g. 'Total (A+ii+iii)', or what a percentage is taken on, e.g. '@ 1% on (A)', is compared with the cells its formula uses: each code is mapped to its nearest definition above the label (that code in a row's first cell, or a label ending in '(A)') with an amount in the formula's column, so a superseded block further up that re-uses the codes does not matter; a code heading without an amount maps to its single 'Total of A' / 'Sub-total (A)' row below it. A sub-total on either side counts as its parts, down to the items (its own sum formula or the composition its label states), so '18% on (A+B)' taken on a 'Total (A+B)' cell, or a total adding the items of (C) instead of (C), agrees; a stated part already inside a sub-total the formula adds is only redundant. A label code still missing from the formula, or anything the formula adds that the label does not state, is reported (Minor for a percentage base). The check abstains when a code it names cannot all be mapped, when between the highest mapped row and the label a code the label names (or a code of a row the formula adds) is defined twice with an amount (two blocks interleaved; other codes re-used in each block, such as a sub-item 'i', do not count), when the formula uses another definition of a code the label names (which one is meant is unclear), when the formula adds rows below its label, or when both sides hold the same money (e.g. a coded NIL row)."
+action = "Make the formula at {key} ({observed}) match its label, or correct the label: {required}."
+
+[[rule]]
+id = "C24-BOQ"
+family = "BOQ"
+title = "Duplicate BOQ items and unit consistency"
+fn = "samanvay.rules.boq:c24_boq_duplicates"
+severity = "Minor"
+basis = "Internal consistency (each item once, one unit per item)"
+explain = "BOQ lines with the same description, quantity, rate and amount on the same sheet are flagged as duplicates (rows of structure sheets, one structure per row, are skipped); the same item description must carry the same unit of measurement everywhere in the estimate."
+action = "Remove the duplicate or correct the unit of {key} ({observed})."
+
+[[rule]]
+id = "C24-NEAR"
+family = "BOQ"
+title = "Possible duplicate BOQ items (near-identical descriptions)"
+fn = "samanvay.rules.boq:c24_boq_near_duplicates"
+severity = "Minor"
+basis = "Internal consistency (each item once)"
+explain = "Two billable BOQ lines on the same sheet whose descriptions are near-identical are reported once per group as a possible duplicate item (Advisory when the lines are on two copies of one bill sheet, i.e. sheet names equal apart from case, spaces and punctuation). Numbers, single letters and roman numerals (grade, class, type), units, sides / carriageways and scope words (up to, beyond, with, without, existing, new ...) must be identical, and the unit column must agree; only the remaining words are compared by token similarity (token_sort_ratio at least near_dup_ratio), and every word that differs must be a spelling variant of a differing word on the other side (an extra phrase on one side only is a different item or a sub-item). Sub-item lines (enumerated '(i)', 'a)' or short), continuation lines ('do', 'but', 'extra for'), structure-sheet rows and exact duplicates already reported by C24-BOQ are not compared. Limits: an extra word on one side only, or a unit written as two words on one side ('cu m' against 'cum'), makes the pair count as different items, so such duplicates are not reported. A word and its negation (stabilised / unstabilised) are never treated as variants. Lines with the very same description and different quantities are Advisory: they are often one item repeated under separate sub-heads."
+action = "Check whether {observed} are the same item; remove the duplicate line or make the descriptions show the difference."
+[rule.params]
+near_dup_ratio = 90
+
+# ---------------- GEOMETRY (T-24, samanvay/rules/geometry.py) ----------------
+[[rule]]
+id = "C09"
+family = "GEOMETRY"
+title = "Horizontal curve radius vs IRC:SP:84 minimum"
+fn = "samanvay.rules.geometry:c09_radius"
+severity = "Critical"
+deviation_key = "radius"
+explain = "Each curve radius is compared with the desirable and absolute minimum for the terrain. Below absolute minimum and not in Schedule D Table D1 is Critical; below desirable minimum is Major."
+action = "Increase the radius at {chainage} to at least {required} (DPR: {observed}) or list the curve as a permitted deviation in Schedule D."
+[rule.params]
+radius_desirable_plain_m = { clause = "R025" }
+radius_absolute_plain_m = { clause = "R026" }
+radius_desirable_hilly_m = { clause = "R027" }
+radius_absolute_hilly_m = { clause = "R028" }
+e_max_pct = { clause = "R023" }
+side_friction = { clause = "R494" }
+speed_ruling_hilly_kmh = { clause = "R003" }
+
+[[rule]]
+id = "C10"
+family = "GEOMETRY"
+title = "Sch D Table D1 speed-restricted curves agree with curve report and P&P"
+fn = "samanvay.rules.geometry:c10_speed_restricted_curves"
+severity = "Major"
+explain = "Each Schedule D Table D1 stretch must restrict the speed below the ruling design speed; curves of the curve report (else P&P) inside a stretch must not be designed faster than the stretch speed, and a curve designed below the ruling speed must lie in a Table D1 stretch. A radius given in Table D1 must match the curve."
+action = "Reconcile the speed-restricted curve at {chainage} ({observed} vs {required})."
+[rule.params]
+speed_ruling_plain_kmh = { clause = "R001" }
+speed_min_plain_kmh = { clause = "R002" }
+speed_ruling_hilly_kmh = { clause = "R003" }
+speed_min_hilly_kmh = { clause = "R004" }
+match_tol_m = 50
+
+[[rule]]
+id = "C11"
+family = "GEOMETRY"
+title = "Superelevation within the IRC:SP:84 cap and consistent with radius/speed"
+fn = "samanvay.rules.geometry:c11_superelevation"
+severity = "Major"
+clause_ids = ["R489", "R496"]
+explain = "Superelevation on each curve must not exceed 7 % when the radius is below the desirable minimum and 5 % otherwise; it is also compared with e = V^2/(225R) capped at that limit (a shortfall is Minor). A blank superelevation passes when the radius is above the IRC:73-2023 Table 6.4 radius (normal camber continued)."
+action = "Revise the superelevation at {chainage} to {required} (DPR: {observed})."
+[rule.params]
+e_max_below_desirable_pct = { clause = "R023" }
+e_max_above_desirable_pct = { clause = "R024" }
+radius_desirable_plain_m = { clause = "R025" }
+radius_desirable_hilly_m = { clause = "R027" }
+speed_ruling_plain_kmh = { clause = "R001" }
+speed_ruling_hilly_kmh = { clause = "R003" }
+e_tol_pct = 0.1
+
+[[rule]]
+id = "C12"
+family = "GEOMETRY"
+title = "Vertical gradient within ruling / limiting gradient"
+fn = "samanvay.rules.geometry:c12_gradient"
+severity = "Major"
+deviation_key = "gradient"
+explain = "Each grade in the profile is compared with the ruling gradient (Minor above ruling on short lengths) and the limiting gradient (Major above limiting)."
+action = "Flatten the grade at {chainage} to {required} (DPR: {observed}) or list a deviation in Schedule D."
+[rule.params]
+gradient_ruling_plain_pct = { clause = "R038" }
+gradient_limiting_plain_pct = { clause = "R039" }
+gradient_ruling_mountain_pct = { clause = "R040", part = 0 }
+gradient_limiting_mountain_pct = { clause = "R040", part = 1 }
+speed_ruling_hilly_kmh = { clause = "R003" }
+
+[[rule]]
+id = "C15"
+family = "DIMENSION"
+title = "Cross-section widths vs IRC:SP:84 (lane, shoulders, median, service road)"
+fn = "samanvay.rules.geometry:c15_cross_section_widths"
+severity = "Major"
+deviation_key = "cross_section"
+explain = "Lane, paved shoulder, earthen shoulder, median and service-road widths in the TCS are compared with the IRC:SP:84 minimum for the section type (built-up: no earthen shoulder, built-up median minimum); widths read from a single drawing token are not verifiable; a second reading on the same sheet is its mirror copy about the section centre, or an overall dimension that closes exactly one way as 2 x (carriageway + paved shoulder + other verified parts) + median. Each variant sheet ('TCS-n (A)' read as TCS-nA) is checked against its own Schedule B description. A Schedule D deviation covers a width when it is for that TCS (or the whole project) and names that element, or names no element. When the deviation text states the width it permits (tied to words such as proposed, provided, reduced to, instead of), a TCS width below that value is an Advisory finding asking the officer to check; a deviation without a usable value passes with a note."
+action = "Provide {required} at {chainage} (DPR: {observed}) or list the deviation in Schedule D."
+[rule.params]
+lane_m = { clause = "R006" }
+median_raised_open_m = { clause = "R007" }
+median_depressed_open_m = { clause = "R008" }
+paved_shoulder_m = { clause = "R014" }
+earthen_shoulder_m = { clause = "R015" }
+median_raised_builtup_m = { clause = "R009" }
+service_road_open_m = { clause = "R048" }
+width_tol_m = 0.05
+
+[[rule]]
+id = "C17"
+family = "DIMENSION"
+title = "Right of way at least the IRC:SP:84 minimum or extra land listed"
+fn = "samanvay.rules.geometry:c17_row_width"
+severity = "Major"
+deviation_key = "row"
+explain = "Proposed ROW width per stretch is compared with the minimum for a 4-lane highway; narrower stretches must be listed in Schedule D as deviations. Sources: Schedule A Annex-II proposed ROW, TCS drawings (two-token labels only), Schedule B/D."
+action = "Acquire land for {required} ROW at {chainage} (DPR: {observed}) or list the constraint in Schedule B."
+[rule.params]
+row_min_m = { clause = "R005" }
+
+[[rule]]
+id = "C13"
+family = "GEOMETRY"
+moscow = "SHOULD"
+title = "Vertical curve length vs IRC:SP:23 minimum"
+fn = "samanvay.rules.geometry:c13_vertical_curve_length"
+severity = "Minor"
+clause_ids = ["R125"]
+explain = "Each vertical curve length is compared with the IRC:SP:23 minimum for the design speed."
+action = "Lengthen the vertical curve at {chainage} to {required} (DPR: {observed})."
+[rule.params]
+speed_ruling_plain_kmh = { clause = "R001" }
+speed_ruling_hilly_kmh = { clause = "R003" }
+
+[[rule]]
+id = "C35"
+family = "GEOMETRY"
+moscow = "SHOULD"
+title = "Transition length vs formula (edition conflict shown)"
+fn = "samanvay.rules.geometry:c35_transition_length"
+severity = "Advisory"
+basis = "IRC:73 / IRC:38 transition formulae (editions differ; shown for officer judgement)"
+clause_ids = ["R110", "R111", "R117", "R496"]
+explain = "Transition length is compared with the formula values of both editions; the conflict is shown, never resolved by the tool. A blank transition passes when the radius is above the IRC:73-2023 Table 6.4 radius for the design speed."
+action = "Check the transition at {chainage} ({observed}; formula {required})."
+[rule.params]
+speed_ruling_plain_kmh = { clause = "R001" }
+speed_ruling_hilly_kmh = { clause = "R003" }
+
+# ---------------- COMPLETENESS / EDITION / COVERAGE (T-25, samanvay/rules/completeness.py) ----------------
+[[rule]]
+id = "C18"
+family = "EDITION"
+title = "Cited code editions vs register (superseded or mis-applied)"
+fn = "samanvay.rules.completeness:c18_editions"
+severity = "Minor"
+explain = "Every cited code/edition (schedules, reports) is compared with the current edition listed in rules/editions.toml, each backed by a register row; superseded editions are flagged. MoRTH Specifications revision 5 is flagged once the 6th Revision effective date (register R198) has passed on the run date. A two-lane manual (IRC:SP:73) cited in Schedule B/C/D of a wider project is flagged for confirmation. Codes without a current edition in the register are not verifiable."
+action = "Update the citation {observed} to {required}."
+[rule.params]
+morth_6th_rev_effective = { clause = "R198" }
+
+[[rule]]
+id = "C21"
+family = "COMPLETENESS"
+title = "Schedule completeness vs IRC:SP:84 Appendix 2"
+fn = "samanvay.rules.completeness:c21_schedule_completeness"
+severity = "Major"
+basis = "IRC:SP:84-2019 Appendix 2 contents of Schedules B/C (no register row yet; cite once added)"
+explain = "Schedules A-D must all be in the package (a missing schedule is a finding). For Schedules B and C, each IRC:SP:84 Appendix 2 item (intersections, structures, service roads, ROW, cross-sections; toll plaza, lighting, truck lay-byes, bus bays / bus shelters, rest areas) passes when the extractor found it. Schedule C items are found from facility table rows, from a classified facility table even without chainage rows, from a numbered section heading (number and title may be on separate lines) and from a sentence that states the facility is provided under a heading. When Schedule C was read convincingly (at least min_headings numbered headings, every page has a text layer) and an item is in none of these, it is a finding if another document provides the facility (a Schedule B facility row, a priced estimate line matched by C21's own pattern for each item (lighting included), or a provision sentence in another document's page text), and a PASS only when nothing in the package provides it ('no section in Schedule C and no other document provides it'). With fewer headings read or pages without a text layer it is not verifiable. Schedule B items without facts are not verifiable (Schedule B headings are not read)."
+action = "Add the missing section {key} to the schedule ({observed})."
+[rule.params]
+min_headings = 3
+
+[[rule]]
+id = "C22"
+family = "COMPLETENESS"
+title = "DPR volume completeness vs NHAI RFP volume list"
+fn = "samanvay.rules.completeness:c22_volume_completeness"
+severity = "Advisory"
+basis = "NHAI DPR RFP volume list / Appendix VII checklist (no register row yet)"
+explain = "The package's document roles are compared with the DPR volumes of NHAI RFP sec. 10.9 that role detection recognises: main report, design (pavement) report, cost estimate, plan & profile, typical cross-section and structure (GAD) drawings. Materials, environment, specification, rate analysis and BOQ volumes are listed as not verifiable."
+action = "Submit the missing volume {key} ({observed})."
+
+[[rule]]
+id = "C29"
+family = "COMPLETENESS"
+title = "Copy-paste from other projects: foreign NH numbers / names / dates"
+fn = "samanvay.rules.completeness:c29_foreign_names"
+severity = "Minor"
+basis = "Internal consistency (project identity)"
+explain = "The project's own NH number is the one named most often in file names and extracted text; every other NH number found in the extracted text is listed with its page for the officer to check (copy-paste or a legitimate connecting highway). A number is taken as a related highway once any mention in the package states a reason within 80 characters (junction with, connects to, crossing, diversion, spur of, ...); a number never explained anywhere is listed with every mention. Page text and extractor snippets are searched; project names and dates are not checked yet."
+action = "Check the reference {observed} at {key}; replace it with this project's details."
+
+[[rule]]
+id = "C40"
+family = "COMPLETENESS"
+title = "Revision tags: documents of different revisions/dates in one package"
+fn = "samanvay.rules.completeness:c40_revision_tags"
+severity = "Advisory"
+basis = "Internal consistency (one revision per submission)"
+explain = "Revision numbers are per-deliverable counters, so they are compared inside one document: sheets of a drawing set whose title blocks carry an older revision than the rest are listed. Dates (file name or title block) are compared across the package: a document dated more than date_tol_days before the latest is listed."
+action = "Confirm that {key} ({observed}) is the intended revision."
+[rule.params]
+date_tol_days = 90
+
+[[rule]]
+id = "C41"
+family = "COVERAGE"
+title = "Raster / unreadable pages listed (coverage honesty)"
+fn = "samanvay.rules.completeness:c41_unread_pages"
+severity = "Advisory"
+basis = "Coverage: pages without a text layer were not checked"
+explain = "PDF pages without a text layer (raster scans, vector drawings with outlined text) are listed per document as NOT READ coverage items so the officer knows what the checks did not cover. The finding key carries the listed pages (compact list, or a short hash of a long one), so a different page list is a different finding."
+action = "Review {key} manually or provide a searchable copy ({observed})."
+
+[[rule]]
+id = "C22-REF"
+family = "COMPLETENESS"
+title = "Drawing volume referred to as attached but not submitted"
+fn = "samanvay.rules.completeness:c22_referred_volumes"
+severity = "Minor"
+basis = "Internal consistency (a volume the schedules or reports state is attached must be in the package)"
+explain = "PDF page text of every document is searched for a drawing volume of a kind that role detection recognises (phrases in params.volumes), stated in the same sentence as attached / enclosed / appended / annexed (attach_rx; 'not attached' and 'shall be attached' do not count, nor 'as per GAD drawings attached:' introducing a list stated Nil). When no document of that role is in the package, one finding per volume kind lists the pages that refer to it; it replaces C22's finding for that role, so one missing volume is reported once. A mention without such wording raises nothing."
+action = "Submit the volume referred to ({observed}), or correct the references ({key})."
+[rule.params]
+attach_rx = '(?i)\b(?:attached|enclosed|appended|annexed)\b'
+window_chars = 150
+[rule.params.volumes]
+GAD = '(?i)general\s+arrangement\s+drawings?|\bG\.?\s?A\.?\s?D(?:s|\.)?(?![A-Za-z])'
+PLAN_PROFILE = '(?i)plan\s*(?:&|and)\s*profile\s+drawings?|\bP\s*&\s*P\s+drawings?'
+TCS_DRAWINGS = '(?i)typical\s+cross[\s-]*sections?\s+drawings?|\bTCS\s+drawings?'
+ROAD_FURNITURE = '(?i)road\s+(?:furniture|signage|marking)s?\s+drawings?'
+
+# ---------------- PAVEMENT (T-26, samanvay/rules/pavement.py) ----------------
+[[rule]]
+id = "C25"
+family = "CROSS-PARAM"
+title = "Pavement chain: traffic -> msa -> pavement report -> Sch B/D -> TCS crust -> estimate"
+fn = "samanvay.rules.pavement:c25_pavement_chain"
+severity = "Major"
+explain = "Design period, design msa and layer thicknesses are followed from the traffic report through the pavement report, Schedules B/D and TCS crust to the estimate layer quantities; values must agree. A TCS crust thickness printed once on its sheet is verified only when the pavement report gives exactly one value for that layer and pavement type and it is the same value; if the report gives several values or a different one, the drawing value is not compared (not verifiable, the readings named). When no schedule states that layer, such a value passes only as 'read once on the drawing, confirmed by the pavement report': the report is then both the second reading and the reference, so this is not an independent drawing-vs-report check. When a schedule states the layer, the confirmed value is compared with the schedule."
+action = "Reconcile {key} along the pavement chain ({observed} vs {required})."
+basis = "Internal consistency (pavement design values along the DPR chain)"
+[rule.params]
+thickness_tol_mm = 5
+msa_tol_pct = 2.0
+
+[[rule]]
+id = "C26"
+family = "DIMENSION"
+title = "Pavement design inputs within IRC:37 / MoRTH limits"
+fn = "samanvay.rules.pavement:c26_pavement_inputs"
+severity = "Major"
+explain = "Design CBR must not exceed the MoRTH cap; the pavement design period must be at least the IRC:37 period for National Highways; the lane distribution factor must match IRC:37 for the divided carriageway. Effective CBR below the IRC:37 minimum and the CBR percentile are listed as not verifiable (traffic class / percentile not extracted)."
+action = "Revise the pavement design input {key} to {required} (DPR: {observed})."
+[rule.params]
+cbr_cap_pct = { clause = "R193" }
+effective_cbr_min_pct = { clause = "R178" }
+cbr_percentile = { clause = "R174" }
+ldf_dual_two_lane = { clause = "R160" }
+ldf_dual_three_lane = { clause = "R161" }
+ldf_dual_four_lane = { clause = "R162" }
+design_period_nh_years = { clause = "R145" }
+
+# ---------------- QUANTITIES (T-48, samanvay/rules/quantities.py) ----------------
+[[rule]]
+id = "C27"
+family = "BOQ"
+title = "Quantity re-derivation from TCS widths x lengths vs estimate (Rs impact)"
+fn = "samanvay.rules.quantities:c27_quantity_rederivation"
+severity = "Advisory"
+basis = "Internal consistency (quantities follow from the typical cross-sections)"
+explain = "Carriageway/shoulder areas and layer volumes are recomputed from TCS widths x applicable lengths and compared with estimate quantities; the difference is priced at the estimate rate."
+action = "Re-check the quantity of {key}: estimate {observed}, re-derived {required}."
+[rule.params]
+qty_tol_pct = 2.0
+# BOQ line -> crust layer (bituminous layers only: their width is the paved carriageway + paved shoulder width on
+# the TCS; WMM/GSB/subgrade run wider by an amount the TCS facts do not give, so they are not re-derived).
+# A layer is compared only when exactly one main-carriageway estimate line matches it (else: ambiguous, abstain).
+layer_map = [
+  { layer = "bc", rx = '(?i)(?<!semi.dense )bituminous\s+concrete|\bBC\b' },
+  { layer = "sdbc", rx = '(?i)semi.dense\s+bituminous\s+concrete|\bSDBC\b' },
+  { layer = "dbm", rx = '(?i)dense\s+(?:graded\s+)?bituminous\s+macadam|\bDBM\b' },
+]
+exclude_rx = '(?i)service|slip|\bSR\b|junction|bus|truck|toll|lay.?bye|bridge|culvert|underpass|VUP|PUP|ramp|approach|repair|renewal|overlay|profile\s+correct|existing|tack|prime|dismantl'
+high_confidence_severity = "Major"
+
+# ---------------- GAD (T-52, samanvay/rules/gad.py) ----------------
+[[rule]]
+id = "C04-GAD"
+family = "STRUCTURE"
+title = "Schedule B vs GAD: span arrangement, length, width, clearance, skew"
+fn = "samanvay.rules.gad:c04_gad_attributes"
+severity = "Major"
+basis = "Internal consistency (Schedule B vs General Arrangement Drawing)"
+explain = "Each Schedule B structure is matched to its GAD (type family + chainage); span arrangement, overall length, deck width, vertical clearance and skew must agree within tolerance. GAD values read from a single token are not compared (not verifiable). GAD-only evidence is never Critical."
+action = "Make the {key} the same in Schedule B and the GAD ({observed} vs {required})."
+[rule.params]
+match_tol_m = 50
+span_tol_m = 0.05
+width_tol_m = 0.05
+length_tol_m = 0.5
+clearance_tol_m = 0.05
+skew_tol_deg = 1
+
+[[rule]]
+id = "C03-GAD"
+family = "STRUCTURE"
+title = "Schedule B structures without a GAD, and GADs without a Schedule B structure"
+fn = "samanvay.rules.gad:c03_gad_presence"
+severity = "Minor"
+basis = "Internal consistency (every Schedule B structure has a GAD)"
+explain = "Schedule B structures of a type that has GADs, with no GAD within the match tolerance, are reported as missing GADs; GADs (with a verified title type and chainage) with no Schedule B structure as extra."
+action = "Provide the GAD for the structure at {chainage} or remove the extra drawing ({observed})."
+[rule.params]
+match_tol_m = 50
+
+[[rule]]
+id = "C30-GAD"
+family = "DIMENSION"
+title = "GAD vertical clearance vs IRC:SP:84 minimum (where Schedule B does not state the same value)"
+fn = "samanvay.rules.gad:c30_gad_clearance"
+severity = "Major"
+explain = "The vertical clearance read (two tokens) from the GAD of each VUP/LVUP/SVUP/VOP is compared with the IRC:SP:84 minimum. When Schedule B states the same clearance, C14 already checks it and this rule stays silent."
+action = "Provide at least {required} vertical clearance at the structure at {chainage} (GAD: {observed}) or correct the GAD."
+[rule.params]
+match_tol_m = 50
+clearance_tol_m = 0.05
+vup_vertical_m = { clause = "R043", part = 0 }
+lvup_vertical_m = { clause = "R044", part = 0 }
+svup_vertical_m = { clause = "R045", part = 0 }
+overpass_vertical_m = { clause = "R046" }
+
+[[rule]]
+id = "C33"
+family = "CHAINAGE"
+title = "KMZ centreline length vs project limits"
+fn = "samanvay.rules.kmz:c33_kmz_length"
+severity = "Minor"
+basis = "Internal consistency (the KMZ centreline should cover the project highway of Schedules A/B)"
+explain = "Length of the longest continuous KMZ centreline (small digitising gaps bridged) is compared with the length given by the Schedule B (else Schedule A) project limits."
+action = "Check the KMZ centreline: it measures {observed} where the project limits give {required}. Supply a KMZ covering the full project length."
+[rule.params]
+length_tol_m = 150
+
+[[rule]]
+id = "C03-RPT"
+family = "STRUCTURE"
+title = "Structure counts in the main report vs Schedule B"
+fn = "samanvay.rules.report:c03_report_counts"
+severity = "Minor"
+basis = "Internal consistency (Schedule B defines the structures of the project highway)"
+explain = "The number of structures of each type stated in every count table and count sentence of the main report and the PATSC presentation (each page or slide separately) is compared with the number of structures of that type listed in Schedule B. The reader is deliberately conservative: sub-totals, widening / new / reconstruction splits, existing-road, inventory and condition counts, counts for a part or location of the project, and earlier or changed proposals are skipped, and a page that states two different counts of one type is not checked at all. A box or pipe count is compared only with Schedule B's own count of that sub-type; only an explicit culvert total is compared with the whole culvert group. Report pages are not compared with each other."
+action = "Reconcile the structure counts: {observed} where {required}. Correct the report summary or Schedule B."
