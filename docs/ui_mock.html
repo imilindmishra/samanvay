@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMANVAY review screen (static mock, synthetic data)</title>
+<link rel="stylesheet" href="../samanvay/web/static/tokens.css">
+<link rel="stylesheet" href="../samanvay/web/static/style.css">
+</head>
+<body>
+<a class="skip-link" href="#card">Skip to finding card</a>
+<header class="app-header">
+  <span class="brand">SAMANVAY</span>
+  <span class="project">Demo corridor (synthetic) · NH-000 · km 0+000 to 12+400 · Run 3</span>
+  <span class="spacer"></span>
+  <span class="badge-offline" title="SAMANVAY makes no cloud calls and uses no cloud AI">No cloud AI · no outbound calls</span>
+  <span class="user">officer.demo (Officer)</span>
+  <a href="#">Sign out</a>
+</header>
+<nav class="tabs" role="tablist" aria-label="Project views">
+  <button class="tab" role="tab" aria-selected="true">Findings</button>
+  <button class="tab" role="tab" aria-selected="false">Consistency matrix</button>
+  <button class="tab" role="tab" aria-selected="false">Coverage</button>
+  <button class="tab" role="tab" aria-selected="false">Rule pack &amp; clauses</button>
+  <button class="tab" role="tab" aria-selected="false">Audit log</button>
+  <button class="tab" role="tab" aria-selected="false">Re-check</button>
+  <button class="tab" role="tab" aria-selected="false">Exports</button>
+</nav>
+
+<main class="review">
+  <section class="pane pane-list" aria-label="Findings">
+    <div class="list-head">
+      <label class="sr-only" for="q">Search findings</label>
+      <input id="q" type="search" placeholder="Search findings  ( / )">
+      <div class="chips" aria-label="Severity filter">
+        <button class="chip" aria-pressed="true">Critical 2</button>
+        <button class="chip" aria-pressed="true">Major 5</button>
+        <button class="chip" aria-pressed="true">Minor 4</button>
+        <button class="chip" aria-pressed="false">Advisory 3</button>
+        <button class="chip" aria-pressed="false">Not verifiable 6</button>
+      </div>
+      <div class="chips" aria-label="Family filter">
+        <button class="chip" aria-pressed="false">Chainage</button>
+        <button class="chip" aria-pressed="true">Structures</button>
+        <button class="chip" aria-pressed="false">Geometry</button>
+        <button class="chip" aria-pressed="false">BOQ</button>
+        <button class="chip" aria-pressed="false">Completeness</button>
+      </div>
+    </div>
+    <ul class="list-body" role="listbox" aria-label="Findings sorted by severity and confidence">
+      <li class="finding-row" role="option" aria-selected="false">
+        <span class="sev sev-critical">Critical</span><span class="title">Structure missing from Schedule B</span>
+        <span class="meta">OBS-0007 · km 4+120 · Schedule B ≠ GAD · conf 0.96</span>
+        <span class="status muted">Pending officer review</span>
+      </li>
+      <li class="finding-row" role="option" aria-selected="true">
+        <span class="sev sev-major">Major</span><span class="title">Span arrangement mismatch</span>
+        <span class="meta">OBS-0012 · km 6+250 · Schedule B ≠ GAD sheet 2 · conf 0.93</span>
+        <span class="status muted">Pending officer review</span>
+      </li>
+      <li class="finding-row" role="option" aria-selected="false">
+        <span class="sev sev-major">Major</span><span class="title">Carriageway width differs between documents</span>
+        <span class="meta">OBS-0013 · km 2+000 to 5+500 · Schedule B ≠ TCS · conf 0.90</span>
+        <span class="status status-accepted">Accepted by officer.demo</span>
+      </li>
+      <li class="finding-row" role="option" aria-selected="false">
+        <span class="sev sev-minor">Minor</span><span class="title">Culvert chainage off by 40 m</span>
+        <span class="meta">OBS-0021 · km 8+460 · Schedule B ≠ P&amp;P · conf 0.88</span>
+        <span class="status status-rejected">Rejected: wrong extraction</span>
+      </li>
+      <li class="finding-row" role="option" aria-selected="false">
+        <span class="sev sev-advisory">Advisory</span><span class="title">Code edition older than the one cited</span>
+        <span class="meta">OBS-0030 · Main report ch. 5 · conf 0.80</span>
+        <span class="status muted">Pending officer review</span>
+      </li>
+      <li class="finding-row" role="option" aria-selected="false">
+        <span class="sev sev-nv">Not verifiable</span><span class="title">Vertical clearance not checked</span>
+        <span class="meta">OBS-0034 · km 10+900 · reason: drawing page is raster only</span>
+        <span class="status muted">Abstained</span>
+      </li>
+    </ul>
+    <div class="list-foot"><kbd>j</kbd>/<kbd>k</kbd> move · <kbd>/</kbd> search · <kbd>?</kbd> help · 20 findings, 14 shown</div>
+  </section>
+
+  <section class="pane pane-viewer" aria-label="Source viewer">
+    <div class="viewer-bar">
+      <strong>Evidence 1 of 2</strong>
+      <button class="btn btn-icon" aria-label="Previous evidence ( [ )">&lsaquo;</button>
+      <button class="btn btn-icon" aria-label="Next evidence ( ] )">&rsaquo;</button>
+      <span class="spacer"></span>
+      <button class="btn btn-icon" aria-label="Zoom out ( - )">&minus;</button>
+      <span class="small muted">100%</span>
+      <button class="btn btn-icon" aria-label="Zoom in ( + )">+</button>
+      <button class="btn" aria-pressed="true">Split view <kbd>s</kbd></button>
+    </div>
+    <div class="split">
+      <figure class="evidence">
+        <figcaption class="evidence-head"><strong>Schedule B</strong> · page 23 · table 4 · row 7<br><span class="muted mono">sha256 3f1c…a90e</span></figcaption>
+        <div class="evidence-body">
+          <div class="page-sim" aria-label="Rendered page crop, highlighted row">
+            <table>
+              <thead><tr><th>S.No</th><th>Chainage (km)</th><th>Type</th><th>Span arrangement (m)</th></tr></thead>
+              <tbody>
+                <tr><td>5</td><td>5+980</td><td>Box culvert</td><td>1 × 3.0</td></tr>
+                <tr><td>6</td><td>6+110</td><td>Pipe culvert</td><td>1 × 1.2</td></tr>
+                <tr class="hl"><td>7</td><td>6+250</td><td>Minor bridge</td><td>3 × 30.0</td></tr>
+                <tr><td>8</td><td>6+900</td><td>Box culvert</td><td>2 × 3.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </figure>
+      <figure class="evidence">
+        <figcaption class="evidence-head"><strong>GAD</strong> · sheet 2 · dimension chain<br><span class="muted mono">sha256 b72e…04d1</span></figcaption>
+        <div class="evidence-body">
+          <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Drawing crop: three spans of 25 m, total 75 m, highlighted">
+            <rect class="svg-paper" x="0" y="0" width="320" height="170"/>
+            <line x1="20" y1="90" x2="300" y2="90" class="svg-ink" stroke-width="3"/>
+            <g class="svg-fill-muted"><rect x="17" y="90" width="8" height="40"/><rect x="108" y="90" width="8" height="40"/><rect x="200" y="90" width="8" height="40"/><rect x="292" y="90" width="8" height="40"/></g>
+            <rect x="15" y="38" width="290" height="34" class="svg-hl" stroke-width="2"/>
+            <g class="svg-text" font-size="11" text-anchor="middle">
+              <text x="66" y="60">25.000</text><text x="158" y="60">25.000</text><text x="250" y="60">25.000</text>
+              <text x="160" y="156">TOTAL 75.000 (synthetic drawing)</text>
+            </g>
+          </svg>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <aside class="pane pane-card" id="card" aria-label="Finding card" tabindex="-1">
+    <div><span class="sev sev-major">Major</span> <span class="mono">OBS-0012</span></div>
+    <span class="machine-label">Machine-generated: pending officer review</span>
+    <h2 class="card-title">Span arrangement in Schedule B does not match the GAD</h2>
+    <div class="card-grid">
+      <div>
+        <div class="card-sec">
+          <h3>Values</h3>
+          <dl class="kv">
+            <dt>Schedule B</dt><dd>3 × 30.0 m (p.23, T4 r7)</dd>
+            <dt>GAD</dt><dd>3 × 25.0 m (sheet 2)</dd>
+            <dt>Chainage</dt><dd>km 6+250</dd>
+          </dl>
+        </div>
+        <div class="card-sec">
+          <h3>Requirement</h3>
+          <div class="clause">
+            <div><strong>Placeholder code</strong> · edition 0000 · cl. 0.0 <span class="clause-status verified">VERIFIED</span></div>
+            <div class="muted small">Schedules and drawings must agree (placeholder text) · source URL, page 0</div>
+          </div>
+          <div class="clause unverified">
+            <div><strong>Placeholder code</strong> · edition 0000 · cl. 0.0 <span class="clause-status unverified">UNVERIFIED</span></div>
+            <div class="muted small">Value not confirmed from an open source; finding capped at Advisory</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card-sec">
+          <h3>Why</h3>
+          <p>Schedule B lists 3 spans × 30.0 m at km 6+250; the GAD dimension chain sums to 75.0 m; tolerance 0.5 m; difference 15.0 m.</p>
+        </div>
+        <div class="card-sec">
+          <h3>Suggested action</h3>
+          <p>Consultant to reconcile the span arrangement in Schedule B with the GAD and resubmit both.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-accept">Accept <kbd>a</kbd></button>
+          <button class="btn">Modify <kbd>m</kbd></button>
+          <button class="btn btn-reject">Reject <kbd>r</kbd></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+<div class="toast" role="status">OBS-0013 accepted · recorded in the audit log</div>
+</body>
+</html>
