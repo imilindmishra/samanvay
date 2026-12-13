@@ -32,7 +32,7 @@ def readme_md(domain):
     cred = ROOT / "private" / "judge_credentials.txt"
     if cred.exists():
         pairs = [l.split() for l in cred.read_text().splitlines() if l.strip() and not l.startswith("#")]
-        md += ("\n\n**Judge accounts** (sign in for the protected NHAI sample project; decisions are a practice sandbox): "
+        md += ("\n\n**Judge accounts** (sign in to practise accept, modify and reject; decisions go to a practice sandbox): "
                + "; ".join(f"`{u}` / `{pw}`" for u, pw, *_ in pairs) + ".\n")
     else:
         md += "\n\n## Judge accounts\n\nCredentials are added when the package is built on the team's machine.\n"
