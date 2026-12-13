@@ -13,6 +13,8 @@ observation letter.
 
 **Live demo:** https://8-231-81-202.sslip.io (opens without a login; see `docs/judges_quickstart.md`)
 
+**Demo video:** https://youtu.be/2RnSlcqcswc
+
 ## Results on the reference DPR
 
 Measured on the 15-file, 774-page DPR provided for the hackathon, on a 4-core laptop with no internet.
